@@ -51,6 +51,8 @@
   .note{background:rgba(91,141,239,.10);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px;color:#cdd7ee}
   .fig{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 10px 4px;margin:16px 0}
   .fig .cap{font-size:13px;color:var(--muted);text-align:center;padding:2px 10px 8px}
+  .chk{background:rgba(57,217,138,.10);border:1px solid rgba(57,217,138,.4);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px;color:#bff0d6}.chk b{color:var(--ok)}
+  .ans{background:rgba(255,194,75,.12);border:1px solid rgba(255,194,75,.5);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px;color:#ffe6ad}.ans b{color:var(--gold)}
   .task{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
   .task .q{font-weight:600;margin:0 0 4px;color:#fff}
   .blurb{color:var(--muted)}
@@ -1359,7 +1361,7 @@
 </section>
 
 <!-- ================= ГЛАВА 9. ЛИНЕЙНЫЕ ПРЕОБРАЗОВАНИЯ ================= -->
-<section data-group="9 · Линейные операторы" data-new="1" data-t="Определение и примеры" data-desc="Линейное преобразование (оператор): аддитивность и однородность; образ и прообраз; нулевое, единичное, поворот, дифференцирование.">
+<section data-group="9 · Линейные операторы" data-t="Определение и примеры" data-desc="Линейное преобразование (оператор): аддитивность и однородность; образ и прообраз; нулевое, единичное, поворот, дифференцирование.">
   <h2>Линейные преобразования (операторы)</h2>
   <div class="intu"><span class="tag">Идея</span>
     <p><b>Линейное преобразование</b> A — это «машинка», которая каждому вектору x сопоставляет новый вектор A(x) из того же пространства, причём делает это «честно»: не ломает сложение и умножение на число. A(x) называют <b>образом</b>, x — <b>прообразом</b>.</p>
@@ -1420,7 +1422,7 @@
   </div>
 </section>
 
-<section data-group="9 · Линейные операторы" data-new="1" data-t="Свойства операторов" data-desc="A(0)=0; образ линейной комбинации; образ линейно зависимой системы снова зависим (а для независимой — не обязательно).">
+<section data-group="9 · Линейные операторы" data-t="Свойства операторов" data-desc="A(0)=0; образ линейной комбинации; образ линейно зависимой системы снова зависим (а для независимой — не обязательно).">
   <h2>Свойства линейных преобразований</h2>
   <div class="df"><span class="tag">Свойство 1</span><p>A(0) = 0: нулевой вектор всегда переходит в нулевой. (Ведь A(0) = A(0·x) = 0·A(x) = 0.)</p></div>
   <div class="df"><span class="tag">Свойство 2 — образ комбинации</span>
@@ -1438,7 +1440,7 @@
   </div>
 </section>
 
-<section data-group="9 · Линейные операторы" data-new="1" data-t="Матрица оператора" data-desc="Столбцы матрицы = координаты образов базисных векторов; координаты образа η = A·ξ. Полный разбор + дифференцирование.">
+<section data-group="9 · Линейные операторы" data-t="Матрица оператора" data-desc="Столбцы матрицы = координаты образов базисных векторов; координаты образа η = A·ξ. Полный разбор + дифференцирование.">
   <h2>Матрица линейного оператора</h2>
   <div class="df"><span class="tag">Главная теорема</span>
     <p>В фиксированном базисе каждому линейному оператору A соответствует <b>единственная матрица</b> A (и наоборот). <b>i-й столбец</b> матрицы — это координаты образа i-го базисного вектора A(e<sub>i</sub>). Тогда координаты образа любого вектора:</p>
@@ -1506,7 +1508,7 @@
   </div>
 </section>
 
-<section data-group="9 · Линейные операторы" data-new="1" data-t="Операции над операторами" data-desc="Сумма, умножение на число, произведение (= композиция) операторов — им соответствуют действия над матрицами.">
+<section data-group="9 · Линейные операторы" data-t="Операции над операторами" data-desc="Сумма, умножение на число, произведение (= композиция) операторов — им соответствуют действия над матрицами.">
   <h2>Операции над операторами</h2>
   <div class="df"><span class="tag">Три операции</span>
     <ul>
@@ -1529,7 +1531,7 @@
   </div>
 </section>
 
-<section data-group="9 · Линейные операторы" data-new="1" data-t="Задачи для разбора" data-desc="Проверка линейности, поиск матрицы оператора, образ вектора, композиция, проекция и поворот — с решениями.">
+<section data-group="9 · Линейные операторы" data-t="Задачи для разбора" data-desc="Проверка линейности, поиск матрицы оператора, образ вектора, композиция, проекция и поворот — с решениями.">
   <h2>Задачи для разбора</h2>
   <p style="color:var(--muted)">Каждая задача — строго по шагам: <b>что дано → что найти → как строим → ответ</b>. Сначала попробуй сам.</p>
 
@@ -1585,6 +1587,154 @@
       <div class="step"><b>Шаг 2. Собираем:</b> A·A = <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>−1</span><span>0</span><span>0</span><span>−1</span></span></span> = −E.</div>
       <div class="step"><b>Ответ:</b> это поворот на 180°. Дважды по 90° = развернуть вектор в противоположную сторону. Логично ✓.</div>
     </details></div>
+</section>
+
+<!-- ================= ГЛАВА 10. ОБРАТНЫЙ ОПЕРАТОР И СОБСТВЕННЫЕ ЗНАЧЕНИЯ ================= -->
+<section data-group="10 · Обратный и собственные значения" data-new="1" data-t="Обратный оператор" data-desc="Невырожденный оператор; обратный A⁻¹ (AB=BA=E); единственность; критерий det A ≠ 0.">
+  <h2>Обратный оператор</h2>
+  <div class="df"><span class="tag">Невырожденный оператор</span>
+    <p>Оператор A называется <b>невырожденным</b>, если в каком-то базисе его матрица невырождена (det A ≠ 0). Иначе — <b>вырожденный</b>.</p>
+  </div>
+  <div class="df"><span class="tag">Обратный оператор</span>
+    <p>Оператор B называется <b>обратным</b> к A, если</p>
+    <div class="formula" style="font-size:16px">A·B = B·A = E, &nbsp; пишут B = A⁻¹</div>
+    <p>(E — единичный оператор, E(x) = x). Обратный «отменяет» действие A: A⁻¹(A(x)) = x.</p>
+  </div>
+  <div class="df"><span class="tag">Теорема 1 — единственность</span>
+    <p>Если A⁻¹ существует, то он единственный.</p>
+  </div>
+  <div class="leg"><b>Почему.</b> Пусть есть два обратных B и C: AB = BA = E и AC = CA = E. Тогда B = B·E = B·(A·C) = (B·A)·C = E·C = C. Значит B = C.</div>
+  <div class="df"><span class="tag">Теорема 2 — критерий существования</span>
+    <p>A⁻¹ существует ⟺ A невырожден, то есть <b>det A ≠ 0</b>.</p>
+  </div>
+  <div class="leg"><b>Необходимость.</b> Если A⁻¹ есть, то из A·A⁻¹ = E и det(A·A⁻¹) = det A · det A⁻¹ = det E = 1 следует det A ≠ 0 (иначе произведение было бы 0). <b>Достаточность:</b> если det A ≠ 0, у матрицы есть обратная A⁻¹, которая и задаёт обратный оператор.</div>
+  <div class="ex"><span class="tag">На числах</span>
+    <p>A = <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>2</span><span>1</span><span>0</span><span>3</span></span></span>, det = 6 ≠ 0 ⟹ обратим. A⁻¹ = <span class="frac"><span class="num">1</span><span class="den">6</span></span><span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>3</span><span>−1</span><span>0</span><span>2</span></span></span>. Проверка A·A⁻¹ = E ✓. А поворот/растяжение всегда обратимы; проекция (det = 0) — нет.</p>
+  </div>
+</section>
+
+<section data-group="10 · Обратный и собственные значения" data-new="1" data-t="Матрица оператора в разных базисах" data-desc="Как меняется матрица оператора при смене базиса: A_u = C⁻¹·A_e·C; подобные матрицы; задача 2×2.">
+  <h2>Связь матриц оператора в разных базисах</h2>
+  <div class="df"><span class="tag">Главная формула</span>
+    <p>Пусть A_e — матрица оператора в старом базисе ē, A_u — в новом базисе ū, а C — <b>матрица перехода</b> от ē к ū (ū = ē·C). Тогда:</p>
+    <div class="formula" style="font-size:17px">A_u = C⁻¹·A_e·C</div>
+  </div>
+  <div class="leg"><b>Откуда.</b> Образ записываем в обоих базисах. Для вектора: A(ū) = ū·A_u = ē·C·A_u, с другой стороны A(ē·C) = A(ē)·C = ē·A_e·C. Приравнивая коэффициенты при ē: C·A_u = A_e·C ⟹ A_u = C⁻¹·A_e·C.</div>
+  <div class="df"><span class="tag">Подобные матрицы</span>
+    <p>Квадратные A и B называются <b>подобными</b> (A ∼ B), если существует невырожденная C: B = C⁻¹·A·C. Значит матрицы <b>одного</b> оператора в разных базисах — подобны.</p>
+  </div>
+  <div class="ex"><span class="tag">Задача (2×2): найти матрицу оператора в новом базисе</span>
+    <div class="step"><b>Дано:</b> A_e = <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>6</span><span>−2</span><span>6</span><span>−1</span></span></span>. Новый базис: u₁ = e₁ + 2e₂, u₂ = 2e₁ + 3e₂. <b>Найти</b> A_u.</div>
+    <div class="step"><b>Шаг 1. Матрица перехода</b> (координаты u₁, u₂ в столбцы): C = <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>1</span><span>2</span><span>2</span><span>3</span></span></span>.</div>
+    <div class="step"><b>Шаг 2. Обратная.</b> det C = 1·3 − 2·2 = −1. C⁻¹ = <span class="frac"><span class="num">1</span><span class="den">−1</span></span><span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>3</span><span>−2</span><span>−2</span><span>1</span></span></span> = <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>−3</span><span>2</span><span>2</span><span>−1</span></span></span>.</div>
+    <div class="step"><b>Шаг 3. Считаем A_e·C</b> (строка × столбец): <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>6</span><span>−2</span><span>6</span><span>−1</span></span></span>·<span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>1</span><span>2</span><span>2</span><span>3</span></span></span> = <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>2</span><span>6</span><span>4</span><span>9</span></span></span>. <span style="color:var(--muted)">(6−4=2, 12−6=6, 6−2=4, 12−3=9)</span></div>
+    <div class="step"><b>Шаг 4. Умножаем слева на C⁻¹:</b> <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>−3</span><span>2</span><span>2</span><span>−1</span></span></span>·<span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>2</span><span>6</span><span>4</span><span>9</span></span></span> = <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>2</span><span>0</span><span>0</span><span>3</span></span></span>.</div>
+    <div class="step"><b>Ответ:</b> A_u = <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>2</span><span>0</span><span>0</span><span>3</span></span></span> — <b>диагональная!</b> Значит новый базис оказался из собственных векторов (см. ниже).</div>
+    <div class="chk"><b>Проверка (инварианты):</b> след A_e = 6 + (−1) = 5 = след A_u = 2 + 3 ✓; det A_e = 6·(−1) − (−2)·6 = 6 = det A_u = 2·3 ✓.</div>
+  </div>
+</section>
+
+<section data-group="10 · Обратный и собственные значения" data-new="1" data-t="Инвариантность: det, след, хар. многочлен" data-desc="При смене базиса определитель, след и характеристический многочлен не меняются — это инварианты оператора.">
+  <h2>Что НЕ зависит от базиса</h2>
+  <div class="df"><span class="tag">Теорема</span>
+    <p>У подобных матриц (A_u = C⁻¹·A_e·C) совпадают <b>определитель</b>, <b>след</b> и <b>характеристический многочлен</b> |A − λE|. Это <b>инварианты</b> оператора — его собственные характеристики, не зависящие от выбора базиса.</p>
+  </div>
+  <div class="leg"><b>Для определителя:</b> det(C⁻¹·A·C) = det C⁻¹·det A·det C = <span class="frac"><span class="num">1</span><span class="den">det C</span></span>·det A·det C = det A. <b>Для хар. многочлена:</b> |A_u − λE| = |C⁻¹A_eC − λC⁻¹EC| = |C⁻¹(A_e − λE)C| = <span class="frac"><span class="num">1</span><span class="den">det C</span></span>·|A_e − λE|·det C = |A_e − λE|. Совпадает в любом базисе.</div>
+  <div class="note">Поэтому собственные значения (корни |A − λE| = 0) — свойство самого оператора, а не матрицы. В нашей задаче 2×2 это λ = 2 и λ = 3 независимо от базиса.</div>
+</section>
+
+<section data-group="10 · Обратный и собственные значения" data-new="1" data-t="Собственные векторы и значения" data-desc="Ax = λx; характеристическое уравнение det(A−λE)=0; как находить; график (векторы не меняют направление).">
+  <h2>Собственные векторы и собственные значения</h2>
+  <div class="df"><span class="tag">Определение</span>
+    <p>Ненулевой вектор x называется <b>собственным вектором</b> оператора A, если</p>
+    <div class="formula" style="font-size:17px">A(x) = λx, &nbsp; x ≠ 0</div>
+    <p>Число λ — <b>собственное значение</b> (характеристическое число), отвечающее этому вектору.</p>
+  </div>
+  <div class="intu"><span class="tag">Смысл</span>
+    <p>Собственный вектор — это направление, которое оператор <b>не поворачивает</b>, а лишь <b>растягивает/сжимает</b> в λ раз. На нём действие оператора проще всего.</p>
+  </div>
+  <div class="fig">
+<svg viewBox="0 0 420 340" width="100%" style="max-width:420px;display:block;margin:8px auto;background:#0b1020;border-radius:12px;border:1px solid #2a3350">
+<line x1="10" y1="250" x2="410" y2="250" stroke="#46567f" stroke-width="1.3"/>
+<line x1="210" y1="10" x2="210" y2="330" stroke="#46567f" stroke-width="1.3"/>
+<line x1="102" y1="358" x2="329" y2="131" stroke="#39d98a" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="318" y1="358" x2="102" y2="142" stroke="#ffc24b" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="210.0" y1="250.0" x2="318.0" y2="142.0" stroke="#39d98a" stroke-width="3"/><polygon points="318.0,142.0 314.2,151.3 308.7,145.8" fill="#39d98a"/>
+<line x1="210.0" y1="250.0" x2="246.0" y2="214.0" stroke="#e7ecf7" stroke-width="2.4"/><polygon points="246.0,214.0 243.0,221.4 238.6,217.0" fill="#e7ecf7"/>
+<line x1="210.0" y1="250.0" x2="174.0" y2="214.0" stroke="#ffc24b" stroke-width="3"/><polygon points="174.0,214.0 183.3,217.8 177.8,223.3" fill="#ffc24b"/>
+<text x="250" y="225" fill="#e7ecf7" font-size="11" font-family="monospace">v=(1,1)</text>
+<text x="289" y="142" fill="#39d98a" font-size="11" font-family="monospace">Av=(3,3)=3v</text>
+<text x="116" y="207" fill="#ffc24b" font-size="11" font-family="monospace">w=(−1,1): Aw=w</text>
+<text x="18" y="22" fill="#cdd7ee" font-size="11" font-family="monospace">A=[[2,1],[1,2]]: собств. векторы не меняют направление</text>
+</svg>
+    <div class="cap">v = (1,1) растянулся в 3 раза (λ=3), w = (−1,1) не изменился (λ=1) — оба остались на своих прямых.</div>
+  </div>
+  <div class="df"><span class="tag">Как находить — характеристическое уравнение</span>
+    <p>Из A(x) = λx ⟹ (A − λE)x = 0. Это однородная система; ненулевое решение есть ⟺ её определитель нулевой:</p>
+    <div class="formula" style="font-size:16px">|A − λE| = 0 &nbsp;— характеристическое уравнение</div>
+    <p>Его корни λ₁, …, λ<sub>n</sub> — собственные значения. Для каждого λ<sub>i</sub> решаем (A − λ<sub>i</sub>E)x = 0 и находим собственные векторы.</p>
+  </div>
+  <div class="ex"><span class="tag">Полный разбор: A = <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>2</span><span>1</span><span>1</span><span>2</span></span></span></span>
+    <div class="step"><b>Шаг 1. Характеристическое уравнение.</b> |A − λE| = <span class="det"><span class="grid" style="grid-template-columns:auto auto"><span>2−λ</span><span>1</span><span>1</span><span>2−λ</span></span></span> = (2−λ)² − 1 = 0.</div>
+    <div class="step"><b>Шаг 2. Решаем.</b> (2−λ)² = 1 ⟹ 2 − λ = ±1 ⟹ λ₁ = 1, λ₂ = 3.</div>
+    <div class="step"><b>Шаг 3. Вектор для λ₁ = 1.</b> (A − 1·E)x = 0: <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>1</span><span>1</span><span>1</span><span>1</span></span></span>x = 0 ⟹ ξ₁ + ξ₂ = 0 ⟹ ξ₁ = −ξ₂. При ξ₂ = 1: <b>x₁ = (−1, 1)</b>.</div>
+    <div class="step"><b>Шаг 4. Вектор для λ₂ = 3.</b> (A − 3E)x = 0: <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>−1</span><span>1</span><span>1</span><span>−1</span></span></span>x = 0 ⟹ −ξ₁ + ξ₂ = 0 ⟹ ξ₁ = ξ₂. При ξ₂ = 1: <b>x₂ = (1, 1)</b>.</div>
+    <div class="chk"><b>Проверка:</b> A·(1,1) = (2+1, 1+2) = (3,3) = 3·(1,1) ✓; A·(−1,1) = (−2+1, −1+2) = (−1,1) = 1·(−1,1) ✓.</div>
+  </div>
+</section>
+
+<section data-group="10 · Обратный и собственные значения" data-new="1" data-t="ЛНЗ собственных векторов. Диагонализация" data-desc="Собственные векторы с разными λ линейно независимы; оператор диагонализуем ⟺ есть базис из собственных векторов.">
+  <h2>Линейная независимость и диагонализация</h2>
+  <div class="df"><span class="tag">Теорема</span>
+    <p>Собственные векторы, отвечающие <b>попарно различным</b> собственным значениям, <b>линейно независимы</b>.</p>
+  </div>
+  <div class="leg"><b>Идея (индукция).</b> Для одного ненулевого вектора — очевидно. Пусть верно для k−1. Возьмём α₁x₁+…+α<sub>k</sub>x<sub>k</sub> = 0. Применим A: получим α₁λ₁x₁+…+α<sub>k</sub>λ<sub>k</sub>x<sub>k</sub> = 0. Из исходного равенства, умноженного на λ<sub>k</sub>, вычтем это — член с x<sub>k</sub> уйдёт, останется комбинация k−1 векторов с коэффициентами α<sub>i</sub>(λ<sub>i</sub> − λ<sub>k</sub>). По предположению они ЛНЗ, а (λ<sub>i</sub> − λ<sub>k</sub>) ≠ 0 ⟹ все α<sub>i</sub> = 0. Тогда и α<sub>k</sub> = 0. Значит система ЛНЗ.</div>
+  <div class="df"><span class="tag">Диагонализуемость</span>
+    <p>Оператор A <b>приводится к диагональному виду</b> ⟺ существует базис из его собственных векторов. В этом базисе матрица диагональна, на диагонали — собственные значения:</p>
+    <div class="formula" style="font-size:14px">A = <span class="mat"><span class="grid" style="grid-template-columns:repeat(3,auto)"><span>λ₁</span><span>0</span><span>0</span><span>0</span><span>⋱</span><span>0</span><span>0</span><span>0</span><span>λ<sub>n</sub></span></span></span></div>
+  </div>
+  <div class="note"><b>Связь с задачей 2×2 выше:</b> там новый базис u₁, u₂ дал диагональную A_u = diag(2, 3) — потому что u₁, u₂ оказались собственными векторами с λ = 2 и λ = 3. Если у n-мерного оператора n различных собственных значений — он точно диагонализуем.</div>
+</section>
+
+<section data-group="10 · Обратный и собственные значения" data-new="1" data-t="Задача 3.106 — оператор 4×4 в новых базисах" data-desc="Полный разбор: матрица оператора в ℒ₄ пересчитывается в два новых базиса через A′ = C⁻¹AC.">
+  <h2>Задача 3.106 — очень подробно</h2>
+  <div class="cond" style="background:rgba(122,165,255,.10);border-left:3px solid var(--blue2);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0">
+    <p><b>Дано:</b> в ℒ₄ оператор A имеет в базисе (e₁, e₂, e₃, e₄) матрицу</p>
+    <div style="text-align:center;margin:8px 0">A = <span class="mat"><span class="grid" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>2</span><span>0</span><span>1</span><span>3</span><span>0</span><span>−1</span><span>2</span><span>2</span><span>5</span><span>3</span><span>1</span><span>1</span><span>2</span><span>1</span><span>3</span></span></span></div>
+    <p><b>Найти</b> матрицу оператора в базисах: &nbsp;а) (e₁, e₃, e₂, e₄); &nbsp;б) (e₁, e₁+e₂, e₁+e₂+e₃, e₁+e₂+e₃+e₄).</p>
+  </div>
+  <div class="note"><b>Общий метод:</b> A′ = C⁻¹·A·C, где C — матрица перехода (в столбцах — новые базисные векторы, записанные в старом базисе).</div>
+
+  <h3>Часть а) базис (e₁, e₃, e₂, e₄)</h3>
+  <div class="ex"><span class="tag">Решение по шагам</span>
+    <div class="step"><b>Шаг 1. Матрица перехода.</b> Новый базис — это старый с <b>переставленными</b> e₂ и e₃. Столбцы C — координаты новых векторов: u₁=e₁=(1,0,0,0), u₂=e₃=(0,0,1,0), u₃=e₂=(0,1,0,0), u₄=e₄=(0,0,0,1):</div>
+    <div style="text-align:center;margin:6px 0">C = <span class="mat"><span class="grid" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></span></span></div>
+    <div class="step"><b>Шаг 2. Особенность.</b> Это <b>матрица перестановки</b> (меняет местами 2 и 3). Её обратная равна ей самой: C⁻¹ = C (переставить дважды = вернуть назад).</div>
+    <div class="step"><b>Шаг 3. Что делает C⁻¹AC.</b> Перестановочное подобие просто <b>меняет местами строки 2↔3 и столбцы 2↔3</b> матрицы A.</div>
+    <div class="step"><b>Шаг 4а. Меняем строки 2 и 3</b> в A: <br>стало: (1,2,0,1) / (2,5,3,1) / (3,0,−1,2) / (1,2,1,3).</div>
+    <div class="step"><b>Шаг 4б. Меняем столбцы 2 и 3</b> (в каждой строке переставляем 2-й и 3-й элементы):</div>
+    <div style="text-align:center;margin:6px 0">A′ = <span class="mat"><span class="grid" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>0</span><span>2</span><span>1</span><span>2</span><span>3</span><span>5</span><span>1</span><span>3</span><span>−1</span><span>0</span><span>2</span><span>1</span><span>1</span><span>2</span><span>3</span></span></span></div>
+    <div class="chk"><b>Проверка:</b> след не изменился: исходный 1+0+3+3 = 7; новый 1+3+0+3 = 7 ✓.</div>
+  </div>
+
+  <h3>Часть б) базис (e₁, e₁+e₂, e₁+e₂+e₃, e₁+e₂+e₃+e₄)</h3>
+  <div class="ex"><span class="tag">Решение по шагам</span>
+    <div class="step"><b>Шаг 1. Матрица перехода</b> (столбцы — новые векторы в старом базисе): u₁=(1,0,0,0), u₂=(1,1,0,0), u₃=(1,1,1,0), u₄=(1,1,1,1):</div>
+    <div style="text-align:center;margin:6px 0">C = <span class="mat"><span class="grid" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span></span></span></div>
+    <div class="step"><b>Шаг 2. Обратная.</b> Для такой «треугольной из единиц» обратная — с −1 над диагональю:</div>
+    <div style="text-align:center;margin:6px 0">C⁻¹ = <span class="mat"><span class="grid" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>1</span></span></span></div>
+    <div class="step"><b>Шаг 3. Считаем M = A·C.</b> Умножение на C справа означает: каждый столбец M — это <b>нарастающая сумма</b> столбцов A (столбец j = сумма первых j столбцов A).</div>
+    <div class="step">1-й столбец M = столбец 1 A = (1,3,2,1). &nbsp;2-й = столбцы 1+2 = (3,3,7,3). &nbsp;3-й = столбцы 1+2+3 = (3,2,10,4). &nbsp;4-й = все столбцы = (4,4,11,7).</div>
+    <div style="text-align:center;margin:6px 0">M = A·C = <span class="mat"><span class="grid" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>3</span><span>3</span><span>4</span><span>3</span><span>3</span><span>2</span><span>4</span><span>2</span><span>7</span><span>10</span><span>11</span><span>1</span><span>3</span><span>4</span><span>7</span></span></span></div>
+    <div class="step"><b>Шаг 4. Считаем A′ = C⁻¹·M.</b> Умножение на C⁻¹ слева означает: каждая строка результата = <b>строка M минус следующая строка M</b> (а последняя строка — без изменений).</div>
+    <div class="step">Строка 1: (1,3,3,4) − (3,3,2,4) = (−2, 0, 1, 0).</div>
+    <div class="step">Строка 2: (3,3,2,4) − (2,7,10,11) = (1, −4, −8, −7).</div>
+    <div class="step">Строка 3: (2,7,10,11) − (1,3,4,7) = (1, 4, 6, 4).</div>
+    <div class="step">Строка 4: (1, 3, 4, 7) — без изменений.</div>
+    <div style="text-align:center;margin:8px 0">A′ = <span class="mat"><span class="grid" style="grid-template-columns:repeat(4,auto)"><span>−2</span><span>0</span><span>1</span><span>0</span><span>1</span><span>−4</span><span>−8</span><span>−7</span><span>1</span><span>4</span><span>6</span><span>4</span><span>1</span><span>3</span><span>4</span><span>7</span></span></span></div>
+    <div class="chk"><b>Проверка (инвариант — след):</b> исходный след 1+0+3+3 = 7; новый след −2 + (−4) + 6 + 7 = 7 ✓. Определитель тоже сохранится — это гарантия, что пересчёт сделан верно.</div>
+  </div>
+  <div class="ans"><b>Ответ.</b> а) A′ = [[1,0,2,1],[2,3,5,1],[3,−1,0,2],[1,1,2,3]]; &nbsp;б) A′ = [[−2,0,1,0],[1,−4,−8,−7],[1,4,6,4],[1,3,4,7]].</div>
 </section>
 
 </main>

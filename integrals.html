@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Неопределённый интеграл — конспект</title>
+<style>
+  :root{
+    --bg:#0f1424;--panel:#161d33;--panel2:#1d2742;--ink:#e7ecf7;--muted:#9aa6c4;
+    --blue:#5b8def;--blue2:#7aa5ff;--acc:#a06bff;--gold:#ffc24b;--line:#2a3350;--ok:#39d98a;--warn:#ff8d6b;--pink:#ff7ab6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.6}
+  .app{display:flex;min-height:100vh}
+  aside{width:290px;flex:none;background:var(--panel);border-right:1px solid var(--line);height:100vh;position:sticky;top:0;overflow:auto}
+  .brand{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+  .brand a{color:var(--blue2);text-decoration:none;font-size:12.5px;font-weight:600}
+  .brand h1{margin:8px 0 0;font-size:17px}
+  .brand p{margin:3px 0 0;color:var(--muted);font-size:11.5px}
+  nav{padding:8px 8px 30px}
+  .grp{margin:6px 0}
+  .grp>button{width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:#fff;font-size:13px;font-weight:700;padding:9px 11px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .grp>button:hover{border-color:var(--blue)}
+  .grp>button .arw{color:var(--muted);font-size:11px;transition:.15s}
+  .grp.open>button .arw{transform:rotate(90deg)}
+  .grp .items{display:none;margin:4px 0 8px 6px;padding-left:8px;border-left:1px solid var(--line)}
+  .grp.open .items{display:block}
+  .items a{display:block;color:var(--ink);text-decoration:none;font-size:13px;padding:6px 9px;border-radius:7px;cursor:pointer;border:1px solid transparent}
+  .items a:hover{background:var(--panel2)}
+  .items a.active{background:linear-gradient(92deg,#25335c,#20294a);border-color:var(--blue);color:#fff}
+  main{flex:1;min-width:0;max-width:900px;margin:0 auto;padding:26px 34px 90px}
+  .lead{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:20px}
+  .lead h2{margin:0 0 4px;font-size:22px}
+  .lead p{margin:0;color:var(--muted);font-size:14px}
+  section{display:none}section.show{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{font-size:21px;margin:6px 0 10px}
+  h3{color:var(--blue2);font-size:18px;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  p{margin:8px 0}
+  .df{background:var(--panel);border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .df .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--acc);padding:2px 9px;border-radius:20px;margin-bottom:6px}
+  .intu{background:rgba(255,194,75,.10);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .intu .tag{display:inline-block;font-size:11px;font-weight:700;color:#1a1a1a;background:var(--gold);padding:2px 9px;border-radius:20px;margin-bottom:6px}
+  .ex{background:rgba(57,217,138,.08);border-left:3px solid var(--ok);border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0}
+  .ex .tag{display:inline-block;font-size:11px;font-weight:700;color:#04140c;background:var(--ok);padding:2px 9px;border-radius:20px;margin-bottom:8px}
+  .chk{background:rgba(57,217,138,.10);border:1px solid rgba(57,217,138,.4);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px;color:#bff0d6}.chk b{color:var(--ok)}
+  .ans{background:rgba(255,194,75,.12);border:1px solid rgba(255,194,75,.5);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px;color:#ffe6ad}.ans b{color:var(--gold)}
+  .warnbox{background:rgba(255,141,107,.10);border-left:3px solid var(--warn);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .warnbox .tag{display:inline-block;font-size:11px;font-weight:700;color:#1a1a1a;background:var(--warn);padding:2px 9px;border-radius:20px;margin-bottom:6px}
+  .note{background:rgba(91,141,239,.10);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px;color:#cdd7ee}
+  .formula{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;text-align:center;font-size:17px;overflow-x:auto;line-height:1.9}
+  .step{margin:10px 0;padding:4px 0 4px 12px;border-left:2px solid var(--line);font-size:15px;overflow-x:auto}
+  ul,ol{margin:8px 0 8px 4px;padding-left:22px}li{margin:5px 0}
+  sub,sup{font-size:.72em}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+  th{background:var(--panel2);color:#fff;text-align:left;padding:7px 10px;border:1px solid var(--line)}
+  td{border:1px solid var(--line);padding:6px 10px}
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .22em;line-height:1.12;font-size:.95em}
+  .frac>span{display:block;padding:0 .45em}.frac>.num{padding-bottom:.06em}.frac>.den{border-top:1.6px solid currentColor;padding-top:.08em}
+  .task{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+  .task .q{font-weight:600;margin:0 0 4px;color:#fff}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:2px 14px;margin:10px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--gold);padding:8px 0}
+  .menu-btn{display:none;position:fixed;top:12px;left:12px;z-index:30;background:var(--panel2);border:1px solid var(--line);color:#fff;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+  .backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20}
+  @media(max-width:860px){
+    .menu-btn{display:block}.backdrop.show{display:block}
+    aside{position:fixed;left:0;top:0;height:100vh;transform:translateX(-100%);transition:transform .25s ease;z-index:25;box-shadow:4px 0 20px rgba(0,0,0,.55)}
+    aside.open{transform:translateX(0)}main{padding:60px 16px 70px;max-width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<button class="menu-btn" id="menuBtn">☰ Разделы</button>
+<div class="backdrop" id="backdrop"></div>
+<aside>
+  <div class="brand">
+    <a href="index.html">← Портал</a>
+    <h1>Неопределённый интеграл</h1>
+    <p>Первообразная · таблица · замена · по частям</p>
+  </div>
+  <nav id="nav"></nav>
+</aside>
+<main>
+  <div class="lead">
+    <h2 id="secTitle"></h2>
+    <p id="secDesc"></p>
+  </div>
+
+<section data-group="1 · Основы" data-new="1" data-t="Первообразная и интеграл" data-desc="Что такое первообразная и неопределённый интеграл; почему появляется +C; таблица интегралов.">
+  <h2>Первообразная и неопределённый интеграл</h2>
+  <div class="intu"><span class="tag">Идея</span>
+    <p>Интегрирование — <b>обратная операция</b> к дифференцированию. Производная по функции даёт скорость; интеграл по скорости восстанавливает функцию.</p>
+  </div>
+  <div class="df"><span class="tag">Первообразная</span>
+    <p>Функция F(x) называется <b>первообразной</b> для f(x), если F′(x) = f(x). Например, для f(x) = 2x первообразная F(x) = x² (ведь (x²)′ = 2x).</p>
+  </div>
+  <div class="df"><span class="tag">Неопределённый интеграл</span>
+    <p>Это <b>совокупность всех</b> первообразных:</p>
+    <div class="formula" style="font-size:17px">∫ f(x) dx = F(x) + C, &nbsp; где F′(x) = f(x)</div>
+    <p>C — произвольная постоянная.</p>
+  </div>
+  <div class="leg"><b>Почему «+ C».</b> Если F — первообразная, то и F + 5, и F − 100 тоже первообразные: добавление константы не меняет производную ((F+C)′ = F′ = f). Поэтому первообразных бесконечно много, и они отличаются на константу — её и обозначают C.</div>
+
+  <h3>Таблица интегралов (обратная таблице производных)</h3>
+  <table>
+    <tr><th>∫ f dx</th><th>= результат</th><th>∫ f dx</th><th>= результат</th></tr>
+    <tr><td>∫ xⁿ dx</td><td><span class="frac"><span class="num">x<sup>n+1</sup></span><span class="den">n+1</span></span> + C &nbsp;(n≠−1)</td><td>∫ sin x dx</td><td>−cos x + C</td></tr>
+    <tr><td>∫ <span class="frac"><span class="num">dx</span><span class="den">x</span></span></td><td>ln|x| + C</td><td>∫ cos x dx</td><td>sin x + C</td></tr>
+    <tr><td>∫ aˣ dx</td><td><span class="frac"><span class="num">aˣ</span><span class="den">ln a</span></span> + C</td><td>∫ <span class="frac"><span class="num">dx</span><span class="den">cos²x</span></span></td><td>tg x + C</td></tr>
+    <tr><td>∫ eˣ dx</td><td>eˣ + C</td><td>∫ <span class="frac"><span class="num">dx</span><span class="den">sin²x</span></span></td><td>−ctg x + C</td></tr>
+    <tr><td>∫ <span class="frac"><span class="num">dx</span><span class="den">x²+a²</span></span></td><td><span class="frac"><span class="num">1</span><span class="den">a</span></span> arctg <span class="frac"><span class="num">x</span><span class="den">a</span></span> + C</td><td>∫ <span class="frac"><span class="num">dx</span><span class="den">√(a²−x²)</span></span></td><td>arcsin <span class="frac"><span class="num">x</span><span class="den">a</span></span> + C</td></tr>
+  </table>
+  <div class="ex"><span class="tag">Пример со степенями</span>
+    <div class="step">∫ (x⁵ + x² + 8√x) dx — интегрируем каждое слагаемое по правилу ∫xⁿ = x<sup>n+1</sup>/(n+1):</div>
+    <div class="step">∫x⁵ = x⁶/6; &nbsp;∫x² = x³/3; &nbsp;∫8x<sup>1/2</sup> = 8·<span class="frac"><span class="num">x<sup>3/2</sup></span><span class="den">3/2</span></span> = <span class="frac"><span class="num">16</span><span class="den">3</span></span>x<sup>3/2</sup>.</div>
+    <div class="step"><b>Ответ:</b> <span class="frac"><span class="num">x⁶</span><span class="den">6</span></span> + <span class="frac"><span class="num">x³</span><span class="den">3</span></span> + <span class="frac"><span class="num">16</span><span class="den">3</span></span>x<sup>3/2</sup> + C.</div>
+    <div class="chk"><b>Проверка:</b> продифференцируем ответ — получим x⁵ + x² + 8x<sup>1/2</sup> = подынтегральная функция ✓. <b>Интеграл всегда проверяют дифференцированием.</b></div>
+  </div>
+</section>
+
+<section data-group="2 · Методы" data-new="1" data-t="Замена переменной" data-desc="Метод подстановки: вводим t, пересчитываем dx, сводим к табличному. Разборы sin(3x−2), tg x.">
+  <h2>Метод замены переменной (подстановка)</h2>
+  <div class="df"><span class="tag">Суть</span>
+    <p>Если под интегралом «спрятана» сложная функция, вводим новую переменную t = φ(x), выражаем dx через dt и сводим интеграл к табличному:</p>
+    <div class="formula" style="font-size:15px">∫ f(φ(x))·φ′(x) dx = | t = φ(x), dt = φ′(x)dx | = ∫ f(t) dt</div>
+  </div>
+  <div class="ex"><span class="tag">Разбор 1: ∫ sin(3x − 2) dx</span>
+    <div class="step"><b>Шаг 1. Замена.</b> Пусть t = 3x − 2.</div>
+    <div class="step"><b>Шаг 2. Пересчитываем dx.</b> dt = (3x − 2)′ dx = 3 dx ⟹ dx = <span class="frac"><span class="num">dt</span><span class="den">3</span></span>.</div>
+    <div class="step"><b>Шаг 3. Подставляем:</b> ∫ sin t · <span class="frac"><span class="num">dt</span><span class="den">3</span></span> = <span class="frac"><span class="num">1</span><span class="den">3</span></span> ∫ sin t dt = <span class="frac"><span class="num">1</span><span class="den">3</span></span>·(−cos t) + C.</div>
+    <div class="step"><b>Шаг 4. Возвращаем x:</b> = −<span class="frac"><span class="num">1</span><span class="den">3</span></span> cos(3x − 2) + C.</div>
+    <div class="chk"><b>Проверка:</b> (−⅓cos(3x−2))′ = −⅓·(−sin(3x−2))·3 = sin(3x−2) ✓.</div>
+  </div>
+  <div class="ex"><span class="tag">Разбор 2: ∫ tg x dx</span>
+    <div class="step"><b>Шаг 1.</b> tg x = <span class="frac"><span class="num">sin x</span><span class="den">cos x</span></span>, поэтому ∫ tg x dx = ∫ <span class="frac"><span class="num">sin x</span><span class="den">cos x</span></span> dx.</div>
+    <div class="step"><b>Шаг 2. Замена</b> t = cos x ⟹ dt = −sin x dx ⟹ sin x dx = −dt.</div>
+    <div class="step"><b>Шаг 3. Подставляем:</b> ∫ <span class="frac"><span class="num">−dt</span><span class="den">t</span></span> = −∫ <span class="frac"><span class="num">dt</span><span class="den">t</span></span> = −ln|t| + C.</div>
+    <div class="step"><b>Шаг 4. Возвращаем:</b> = −ln|cos x| + C.</div>
+    <div class="chk"><b>Проверка:</b> (−ln|cos x|)′ = −<span class="frac"><span class="num">1</span><span class="den">cos x</span></span>·(−sin x) = <span class="frac"><span class="num">sin x</span><span class="den">cos x</span></span> = tg x ✓.</div>
+  </div>
+  <div class="task"><p class="q">Сам: ∫ e<sup>5x</sup> dx</p>
+    <details><summary>Решение</summary>
+      <div class="step">t = 5x, dt = 5dx, dx = dt/5. ∫eᵗ·dt/5 = ⅕eᵗ = <b>⅕e<sup>5x</sup> + C</b>. Проверка: (⅕e⁵ˣ)′ = e⁵ˣ ✓.</div>
+    </details></div>
+</section>
+
+<section data-group="2 · Методы" data-new="1" data-t="Интегрирование по частям" data-desc="Формула ∫u dv = uv − ∫v du; как выбирать u и dv; разборы ∫x cos x, ∫x eˣ.">
+  <h2>Интегрирование по частям</h2>
+  <div class="df"><span class="tag">Формула</span>
+    <div class="formula" style="font-size:17px">∫ u dv = u·v − ∫ v du</div>
+    <p>Получается из правила производной произведения (uv)′ = u′v + uv′, проинтегрированного.</p>
+  </div>
+  <div class="intu"><span class="tag">Как выбирать u и dv</span>
+    <p>За <b>u</b> берут то, что при дифференцировании <b>упрощается</b> (многочлен x, x²; логарифм; арксинус). За <b>dv</b> — то, что легко интегрируется (eˣ dx, sin x dx, cos x dx). Правило-подсказка «ЛИАТЭ»: логарифм → арк → алгебра → тригонометрия → экспонента (что раньше в списке — то и u).</p>
+  </div>
+  <div class="ex"><span class="tag">Разбор 1: ∫ x·cos x dx</span>
+    <div class="step"><b>Шаг 1. Выбираем части.</b> u = x (упростится), dv = cos x dx.</div>
+    <div class="step"><b>Шаг 2. Находим du и v.</b> du = dx; &nbsp;v = ∫cos x dx = sin x.</div>
+    <div class="step"><b>Шаг 3. Подставляем в формулу:</b> ∫ x cos x dx = x·sin x − ∫ sin x dx.</div>
+    <div class="step"><b>Шаг 4. Берём оставшийся интеграл:</b> ∫ sin x dx = −cos x. Значит = x sin x − (−cos x) = x sin x + cos x + C.</div>
+    <div class="chk"><b>Проверка:</b> (x sin x + cos x)′ = sin x + x cos x − sin x = x cos x ✓.</div>
+  </div>
+  <div class="ex"><span class="tag">Разбор 2: ∫ x·eˣ dx</span>
+    <div class="step"><b>Шаг 1.</b> u = x, dv = eˣ dx.</div>
+    <div class="step"><b>Шаг 2.</b> du = dx, v = ∫eˣ dx = eˣ.</div>
+    <div class="step"><b>Шаг 3.</b> ∫ x eˣ dx = x·eˣ − ∫ eˣ dx = x eˣ − eˣ + C = eˣ(x − 1) + C.</div>
+    <div class="chk"><b>Проверка:</b> (eˣ(x−1))′ = eˣ(x−1) + eˣ = eˣ·x = x eˣ ✓.</div>
+  </div>
+  <div class="task"><p class="q">Сам: ∫ ln x dx &nbsp;(подсказка: u = ln x, dv = dx)</p>
+    <details><summary>Решение</summary>
+      <div class="step">u = ln x ⟹ du = dx/x; dv = dx ⟹ v = x.</div>
+      <div class="step">∫ ln x dx = x·ln x − ∫ x·<span class="frac"><span class="num">1</span><span class="den">x</span></span> dx = x ln x − ∫ dx = <b>x ln x − x + C</b>.</div>
+      <div class="step"><b>Проверка:</b> (x ln x − x)′ = ln x + 1 − 1 = ln x ✓.</div>
+    </details></div>
+</section>
+
+</main>
+</div>
+<script>
+const secs=[...document.querySelectorAll('section')];
+const nav=document.getElementById('nav');
+const titleEl=document.getElementById('secTitle');
+const descEl=document.getElementById('secDesc');
+const order=[], map={};
+secs.forEach((s,i)=>{const g=s.dataset.group||'Разное'; if(!map[g]){map[g]=[];order.push(g);} map[g].push(i);});
+const links=[];
+order.forEach(g=>{
+  const grp=document.createElement('div');grp.className='grp';grp.dataset.g=g;
+  const btn=document.createElement('button');btn.innerHTML='<span>'+g+'</span><span class="arw">▶</span>';
+  const items=document.createElement('div');items.className='items';
+  map[g].forEach(i=>{const a=document.createElement('a');a.textContent=secs[i].dataset.t;if(secs[i].dataset.new){const nb=document.createElement('span');nb.textContent=' NEW';nb.style.cssText='color:#39d98a;font-size:9px;font-weight:700;vertical-align:super';a.appendChild(nb);}a.onclick=()=>show(i);items.appendChild(a);links[i]=a;});
+  btn.onclick=()=>grp.classList.toggle('open');
+  grp.appendChild(btn);grp.appendChild(items);nav.appendChild(grp);
+});
+const groupEls=[...document.querySelectorAll('.grp')];
+function show(i){
+  secs.forEach((s,k)=>s.classList.toggle('show',k===i));
+  links.forEach((a,k)=>a&&a.classList.toggle('active',k===i));
+  const g=secs[i].dataset.group;
+  groupEls.forEach(el=>{ if(el.dataset.g===g) el.classList.add('open'); });
+  titleEl.textContent=secs[i].dataset.t;
+  descEl.textContent=secs[i].dataset.desc||'';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+if(groupEls[0]) groupEls[0].classList.add('open');
+show(0);
+(function(){var mb=document.getElementById('menuBtn'),bd=document.getElementById('backdrop'),as=document.querySelector('aside');function cl(){if(as)as.classList.remove('open');if(bd)bd.classList.remove('show');}if(mb)mb.onclick=function(){as.classList.add('open');bd.classList.add('show');};if(bd)bd.onclick=cl;document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',cl);});})();
+</script>
+</body>
+</html>
