@@ -1199,7 +1199,8 @@
     </ul>
   </div>
   <div class="ex"><span class="tag">Пример: y = (x+1)²/(x−2)</span>
-    <div class="step"><b>Производная</b> (из лекции): y′ = 2·(x+1)(x−5)/(x−2)². Критические точки числителя: x = −1 и x = 5 (а x = 2 — вне области).</div>
+    <div class="step"><b>Производная.</b> По правилу частного (u=(x+1)², v=x−2): y′ = <span class="frac"><span class="num">2(x+1)(x−2) − (x+1)²</span><span class="den">(x−2)²</span></span>. Выносим (x+1): числитель = (x+1)[2(x−2) − (x+1)] = (x+1)(x−5).</div>
+    <div class="step">Итого y′ = <span class="frac"><span class="num">(x+1)(x−5)</span><span class="den">(x−2)²</span></span>. Критические точки числителя: x = −1 и x = 5 (а x = 2 — вне области).</div>
     <div class="step"><b>Знаки y′ по интервалам</b> (знак определяют множители (x+1) и (x−5), знаменатель всегда ≥ 0):</div>
     <div class="step">x &lt; −1: (−)(−) = + → растёт; &nbsp;−1 &lt; x &lt; 5 (кроме 2): (+)(−) = − → падает; &nbsp;x &gt; 5: (+)(+) = + → растёт.</div>
     <div class="step"><b>x = −1:</b> знак + → − ⟹ <b>максимум</b>, y(−1) = (−1+1)²/(−1−2) = 0/(−3) = 0.</div>
@@ -1383,6 +1384,14 @@
     <p><b>Форма Пеано</b> (для пределов): R<sub>n+1</sub> = o((x−a)ⁿ) — «бесконечно малая выше n-го порядка».</p>
   </div>
   <div class="leg"><b>Как находят коэффициенты.</b> Если P<sub>n</sub>(x) = c₀ + c₁(x−a) + c₂(x−a)² + …, то P(a) = c₀, P′(a) = c₁, P″(a) = 2c₂, …, P⁽ᵏ⁾(a) = k!·c<sub>k</sub>. Приравнивая производные многочлена к производным f в точке a, получаем c<sub>k</sub> = f⁽ᵏ⁾(a)/k!. Отсюда и вся формула.</div>
+  <div class="ex"><span class="tag">Пример именно Тейлора (в точке a ≠ 0): ln x около a = 1</span>
+    <div class="step"><b>Шаг 1. Производные.</b> f = ln x; f′ = <span class="frac"><span class="num">1</span><span class="den">x</span></span>; f″ = −<span class="frac"><span class="num">1</span><span class="den">x²</span></span>; f‴ = <span class="frac"><span class="num">2</span><span class="den">x³</span></span>.</div>
+    <div class="step"><b>Шаг 2. Значения в a = 1.</b> f(1) = 0; f′(1) = 1; f″(1) = −1; f‴(1) = 2.</div>
+    <div class="step"><b>Шаг 3. Подставляем в формулу Тейлора</b> (степени считаем от (x − 1)):</div>
+    <div class="step">= 0 + <span class="frac"><span class="num">1</span><span class="den">1!</span></span>(x−1) + <span class="frac"><span class="num">−1</span><span class="den">2!</span></span>(x−1)² + <span class="frac"><span class="num">2</span><span class="den">3!</span></span>(x−1)³ + …</div>
+    <div class="formula" style="font-size:15px">ln x = (x − 1) − <span class="frac"><span class="num">(x−1)²</span><span class="den">2</span></span> + <span class="frac"><span class="num">(x−1)³</span><span class="den">3</span></span> − …</div>
+    <div class="chk"><b>Проверка:</b> это ровно разложение ln(1 + t) с заменой t = x − 1 — всё сходится. Раскладываем именно «около 1», потому что в x = 0 логарифм не определён (нельзя брать a = 0).</div>
+  </div>
 </section>
 
 <section data-group="9 · Формула Тейлора" data-new="1" data-t="Формула Маклорена и разложения" data-desc="Частный случай a=0; стандартные разложения eˣ, sin, cos, ln(1+x), (1+x)^α; бином Ньютона.">
@@ -1390,20 +1399,35 @@
   <div class="df"><span class="tag">Маклорен = Тейлор при a = 0</span>
     <div class="formula" style="font-size:14px">f(x) = f(0) + <span class="frac"><span class="num">f′(0)</span><span class="den">1!</span></span>x + <span class="frac"><span class="num">f″(0)</span><span class="den">2!</span></span>x² + … + <span class="frac"><span class="num">f⁽ⁿ⁾(0)</span><span class="den">n!</span></span>xⁿ + R</div>
   </div>
-  <div class="ex"><span class="tag">Как выводят: eˣ</span>
-    <div class="step">f(x) = eˣ, все производные тоже eˣ, в нуле f⁽ᵏ⁾(0) = e⁰ = 1. Значит каждый коэффициент xᵏ/k!:</div>
+  <div class="ex"><span class="tag">Полный вывод по шагам: eˣ</span>
+    <div class="step"><b>Шаг 1. Считаем производные.</b> f(x) = eˣ, и (eˣ)′ = eˣ — все производные совпадают с самой функцией: f′ = f″ = … = eˣ.</div>
+    <div class="step"><b>Шаг 2. Значения в нуле.</b> f(0) = e⁰ = 1, и все f⁽ᵏ⁾(0) = 1.</div>
+    <div class="step"><b>Шаг 3. Подставляем в формулу Маклорена</b> f(0) + f′(0)x/1! + f″(0)x²/2! + …, то есть каждый коэффициент = 1/k!:</div>
     <div class="formula" style="font-size:15px">eˣ = 1 + x + <span class="frac"><span class="num">x²</span><span class="den">2!</span></span> + <span class="frac"><span class="num">x³</span><span class="den">3!</span></span> + … + <span class="frac"><span class="num">xⁿ</span><span class="den">n!</span></span> + …</div>
   </div>
+
+  <div class="ex"><span class="tag">Полный вывод по шагам: sin x (самый показательный)</span>
+    <div class="step"><b>Шаг 1. Считаем производные по кругу</b> (у синуса они повторяются с периодом 4):</div>
+    <div class="step">f = sin x; &nbsp;f′ = cos x; &nbsp;f″ = −sin x; &nbsp;f‴ = −cos x; &nbsp;f⁗ = sin x (снова), и так далее.</div>
+    <div class="step"><b>Шаг 2. Значения в нуле.</b> f(0) = sin 0 = 0; &nbsp;f′(0) = cos 0 = 1; &nbsp;f″(0) = −sin 0 = 0; &nbsp;f‴(0) = −cos 0 = −1; &nbsp;f⁗(0) = 0; &nbsp;f⁽⁵⁾(0) = 1; …</div>
+    <div class="step"><b>Шаг 3. Замечаем закономерность:</b> на чётных местах 0, на нечётных — чередуются +1, −1, +1, … Значит в ряде <b>остаются только нечётные степени</b>.</div>
+    <div class="step"><b>Шаг 4. Подставляем в формулу Маклорена</b> (коэффициент при xᵏ это f⁽ᵏ⁾(0)/k!):</div>
+    <div class="step">при x: <span class="frac"><span class="num">1</span><span class="den">1!</span></span> = 1; &nbsp;при x³: <span class="frac"><span class="num">−1</span><span class="den">3!</span></span> = −<span class="frac"><span class="num">1</span><span class="den">6</span></span>; &nbsp;при x⁵: <span class="frac"><span class="num">1</span><span class="den">5!</span></span> = <span class="frac"><span class="num">1</span><span class="den">120</span></span>; …</div>
+    <div class="formula" style="font-size:15px">sin x = x − <span class="frac"><span class="num">x³</span><span class="den">3!</span></span> + <span class="frac"><span class="num">x⁵</span><span class="den">5!</span></span> − … = x − <span class="frac"><span class="num">x³</span><span class="den">6</span></span> + <span class="frac"><span class="num">x⁵</span><span class="den">120</span></span> − …</div>
+    <div class="chk"><b>Проверка:</b> sin x — нечётная функция, и в ряде действительно только нечётные степени ✓. Первый член x — это знакомое sin x ≈ x при малых x ✓.</div>
+  </div>
+
   <h3>Таблица стандартных разложений (при x → 0)</h3>
   <table>
-    <tr><th>Функция</th><th>Разложение Маклорена</th></tr>
-    <tr><td>eˣ</td><td>1 + x + x²/2! + x³/3! + … + xⁿ/n!</td></tr>
-    <tr><td>sin x</td><td>x − x³/3! + x⁵/5! − … &nbsp;(только нечётные степени)</td></tr>
-    <tr><td>cos x</td><td>1 − x²/2! + x⁴/4! − … &nbsp;(только чётные)</td></tr>
-    <tr><td>ln(1 + x)</td><td>x − x²/2 + x³/3 − x⁴/4 + …</td></tr>
-    <tr><td>(1 + x)<sup>α</sup></td><td>1 + αx + <span class="frac"><span class="num">α(α−1)</span><span class="den">2!</span></span>x² + <span class="frac"><span class="num">α(α−1)(α−2)</span><span class="den">3!</span></span>x³ + …</td></tr>
+    <tr><th>Функция</th><th>Разложение Маклорена</th><th>Сходится при</th></tr>
+    <tr><td>eˣ</td><td>1 + x + <span class="frac"><span class="num">x²</span><span class="den">2</span></span> + <span class="frac"><span class="num">x³</span><span class="den">6</span></span> + … + <span class="frac"><span class="num">xⁿ</span><span class="den">n!</span></span></td><td>всех x</td></tr>
+    <tr><td>sin x</td><td>x − <span class="frac"><span class="num">x³</span><span class="den">6</span></span> + <span class="frac"><span class="num">x⁵</span><span class="den">120</span></span> − … &nbsp;(нечётные)</td><td>всех x</td></tr>
+    <tr><td>cos x</td><td>1 − <span class="frac"><span class="num">x²</span><span class="den">2</span></span> + <span class="frac"><span class="num">x⁴</span><span class="den">24</span></span> − … &nbsp;(чётные)</td><td>всех x</td></tr>
+    <tr><td>ln(1 + x)</td><td>x − <span class="frac"><span class="num">x²</span><span class="den">2</span></span> + <span class="frac"><span class="num">x³</span><span class="den">3</span></span> − <span class="frac"><span class="num">x⁴</span><span class="den">4</span></span> + …</td><td>−1 &lt; x ≤ 1</td></tr>
+    <tr><td>(1 + x)<sup>α</sup></td><td>1 + αx + <span class="frac"><span class="num">α(α−1)</span><span class="den">2!</span></span>x² + …</td><td>|x| &lt; 1</td></tr>
   </table>
-  <div class="note"><b>Бином Ньютона</b> — частный случай последней строки при α = n (натуральном): ряд обрывается и даёт (1+x)ⁿ = 1 + nx + <span class="frac"><span class="num">n(n−1)</span><span class="den">2!</span></span>x² + … + xⁿ.</div>
+  <div class="note"><b>Важно:</b> eˣ, sin, cos раскладываются для <b>любого</b> x, а вот ln(1+x) и (1+x)<sup>α</sup> — только при малых x (|x| &lt; 1). За пределами область сходимости ряд уже не равен функции.</div>
+  <div class="note"><b>Бином Ньютона</b> — частный случай строки (1+x)<sup>α</sup> при α = n (натуральном): ряд <b>обрывается</b> (становится многочленом) и даёт (1+x)ⁿ = 1 + nx + <span class="frac"><span class="num">n(n−1)</span><span class="den">2!</span></span>x² + … + xⁿ.</div>
 </section>
 
 <section data-group="9 · Формула Тейлора" data-new="1" data-t="Применения Тейлора" data-desc="Приближённое вычисление (число e с точностью) и вычисление пределов через разложение — пошагово.">
@@ -1414,7 +1438,13 @@
     <div class="step"><b>Шаг 3. Считаем сумму до 1/6!:</b> 1 + 1 + 0,5 + 0,1667 + 0,0417 + 0,0083 + 0,0014 ≈ <b>2,718</b>.</div>
     <div class="step"><b>Ответ:</b> e ≈ 2,718 (ошибка меньше 0,001).</div>
   </div>
-  <div class="ex"><span class="tag">Применение 2: предел lim<sub>x→0</sub> (sin x − x)/x³</span>
+  <div class="ex"><span class="tag">Применение 2: приближённо вычислить √1,1</span>
+    <div class="step"><b>Шаг 1.</b> Берём разложение (1 + x)<sup>α</sup> при α = ½ и x = 0,1: &nbsp;√(1+x) = 1 + <span class="frac"><span class="num">1</span><span class="den">2</span></span>x + <span class="frac"><span class="num">½·(−½)</span><span class="den">2!</span></span>x² + … = 1 + <span class="frac"><span class="num">x</span><span class="den">2</span></span> − <span class="frac"><span class="num">x²</span><span class="den">8</span></span> + …</div>
+    <div class="step"><b>Шаг 2. Подставляем x = 0,1:</b> √1,1 ≈ 1 + <span class="frac"><span class="num">0,1</span><span class="den">2</span></span> − <span class="frac"><span class="num">0,01</span><span class="den">8</span></span> = 1 + 0,05 − 0,00125 = <b>1,04875</b>.</div>
+    <div class="step"><b>Ответ:</b> √1,1 ≈ 1,04875.</div>
+    <div class="chk"><b>Проверка:</b> точное значение √1,1 = 1,048808… — совпало до четвёртого знака (взяли всего два члена ряда).</div>
+  </div>
+  <div class="ex"><span class="tag">Применение 3: предел lim<sub>x→0</sub> (sin x − x)/x³</span>
     <div class="step"><b>Шаг 1. Вид 0/0.</b> Вместо Лопиталя подставим разложение sin x = x − x³/6 + x⁵/120 − …</div>
     <div class="step"><b>Шаг 2. Числитель:</b> sin x − x = (x − x³/6 + …) − x = −x³/6 + x⁵/120 − …</div>
     <div class="step"><b>Шаг 3. Делим на x³:</b> <span class="frac"><span class="num">−x³/6 + x⁵/120 − …</span><span class="den">x³</span></span> = −<span class="frac"><span class="num">1</span><span class="den">6</span></span> + <span class="frac"><span class="num">x²</span><span class="den">120</span></span> − …</div>

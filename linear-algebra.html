@@ -1518,6 +1518,16 @@
     </ul>
     <p>Все линейные операторы с этими операциями сами образуют линейное пространство (выполнены те же 8 аксиом).</p>
   </div>
+  <div class="task"><p class="q">Почему сумма, kA и произведение — снова ЛИНЕЙНЫЕ операторы? (доказательство)</p>
+    <details><summary>Доказательство по шагам</summary>
+      <div class="step"><b>1. Сумма C = A + B линейна.</b> Проверяем аддитивность: C(x + y) = A(x + y) + B(x + y). Так как A и B линейны, A(x+y) = A(x)+A(y) и B(x+y) = B(x)+B(y).</div>
+      <div class="step">= A(x) + A(y) + B(x) + B(y) = (A(x) + B(x)) + (A(y) + B(y)) = C(x) + C(y) ✓.</div>
+      <div class="step">Однородность: C(αx) = A(αx) + B(αx) = αA(x) + αB(x) = α(A(x) + B(x)) = αC(x) ✓. Значит C = A + B линеен.</div>
+      <div class="step"><b>2. Умножение на число C = k·A линейно.</b> C(x+y) = k·A(x+y) = k·(A(x)+A(y)) = kA(x) + kA(y) = C(x) + C(y) ✓; и C(αx) = k·A(αx) = k·αA(x) = α·(kA(x)) = αC(x) ✓.</div>
+      <div class="step"><b>3. Произведение C = A·B линейно.</b> Аддитивность: C(x+y) = A(B(x+y)) = A(B(x) + B(y)) (B линеен) = A(B(x)) + A(B(y)) (A линеен) = C(x) + C(y) ✓.</div>
+      <div class="step">Однородность: C(αx) = A(B(αx)) = A(αB(x)) = αA(B(x)) = αC(x) ✓. Значит композиция A·B тоже линейна.</div>
+      <div class="step"><b>Вывод:</b> результат каждой операции удовлетворяет обоим условиям линейности ⟹ снова линейный оператор.</div>
+    </details></div>
   <div class="ex"><span class="tag">Разбор на числах: A — растяжение, B — поворот</span>
     <div class="step"><b>Дано:</b> A = <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>2</span><span>0</span><span>0</span><span>3</span></span></span> (растягивает по x в 2 раза, по y в 3), &nbsp;B = <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>0</span><span>−1</span><span>1</span><span>0</span></span></span> (поворот 90°).</div>
     <div class="step"><b>Сумма</b> (поэлементно): A + B = <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>2+0</span><span>0−1</span><span>0+1</span><span>3+0</span></span></span> = <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>2</span><span>−1</span><span>1</span><span>3</span></span></span>.</div>
@@ -1595,6 +1605,7 @@
   <div class="df"><span class="tag">Невырожденный оператор</span>
     <p>Оператор A называется <b>невырожденным</b>, если в каком-то базисе его матрица невырождена (det A ≠ 0). Иначе — <b>вырожденный</b>.</p>
   </div>
+  <div class="leg"><b>Эквивалентная формулировка (из лекции).</b> A невырожден ⟺ он переводит в нулевой вектор <b>только нулевой</b> вектор: из A(x) = 0 следует x = 0. И наоборот: A <b>вырожден</b> ⟺ существует ненулевой x ≠ 0 с A(x) = 0 (оператор «схлопывает» ненулевой вектор в ноль, теряя информацию — поэтому обратного нет).</div>
   <div class="df"><span class="tag">Обратный оператор</span>
     <p>Оператор B называется <b>обратным</b> к A, если</p>
     <div class="formula" style="font-size:16px">A·B = B·A = E, &nbsp; пишут B = A⁻¹</div>
@@ -1681,6 +1692,15 @@
     <div class="step"><b>Шаг 4. Вектор для λ₂ = 3.</b> (A − 3E)x = 0: <span class="mat"><span class="grid" style="grid-template-columns:auto auto"><span>−1</span><span>1</span><span>1</span><span>−1</span></span></span>x = 0 ⟹ −ξ₁ + ξ₂ = 0 ⟹ ξ₁ = ξ₂. При ξ₂ = 1: <b>x₂ = (1, 1)</b>.</div>
     <div class="chk"><b>Проверка:</b> A·(1,1) = (2+1, 1+2) = (3,3) = 3·(1,1) ✓; A·(−1,1) = (−2+1, −1+2) = (−1,1) = 1·(−1,1) ✓.</div>
   </div>
+  <div class="task"><p class="q">Второй способ нахождения собственных векторов (через элементарные преобразования) — как в лекции</p>
+    <details><summary>Как это работает</summary>
+      <div class="step"><b>Идея.</b> Для найденного λ составляют «двухэтажную» таблицу: сверху — единичная матрица E, снизу — матрица (A − λE). Обе части преобразуют <b>элементарными преобразованиями столбцов</b> одновременно.</div>
+      <div class="step"><b>Шаг.</b> Преобразованиями добиваются, чтобы в нижнем блоке (A − λE) появился <b>нулевой столбец</b> (это значит, что соответствующая комбинация столбцов обнуляется — то есть лежит в ядре).</div>
+      <div class="step"><b>Результат.</b> Тот столбец <b>верхнего</b> блока (бывшей E), который стоит над нулевым столбцом внизу, и есть <b>собственный вектор</b> (его координаты).</div>
+      <div class="step"><b>Почему.</b> Элементарные преобразования столбцов — это умножение A − λE справа на невырожденную матрицу (её и «накапливает» верхний блок). Нулевой столбец внизу = найден ненулевой x с (A − λE)x = 0, а верхний блок хранит, какая это комбинация. Способ удобен для больших матриц, где решать систему вручную долго.</div>
+    </details></div>
+  <div style="display:none">
+  </div>
 </section>
 
 <section data-group="10 · Обратный и собственные значения" data-new="1" data-t="ЛНЗ собственных векторов. Диагонализация" data-desc="Собственные векторы с разными λ линейно независимы; оператор диагонализуем ⟺ есть базис из собственных векторов.">
@@ -1709,7 +1729,7 @@
   <div class="ex"><span class="tag">Решение по шагам</span>
     <div class="step"><b>Шаг 1. Матрица перехода.</b> Новый базис — это старый с <b>переставленными</b> e₂ и e₃. Столбцы C — координаты новых векторов: u₁=e₁=(1,0,0,0), u₂=e₃=(0,0,1,0), u₃=e₂=(0,1,0,0), u₄=e₄=(0,0,0,1):</div>
     <div style="text-align:center;margin:6px 0">C = <span class="mat"><span class="grid" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></span></span></div>
-    <div class="step"><b>Шаг 2. Особенность.</b> Это <b>матрица перестановки</b> (меняет местами 2 и 3). Её обратная равна ей самой: C⁻¹ = C (переставить дважды = вернуть назад).</div>
+    <div class="step"><b>Шаг 2. Обратная.</b> Это <b>матрица перестановки</b> (меняет местами 2 и 3). Её обратная равна ей самой: C⁻¹ = C. Проверим C·C = E: перестановка строк 2↔3, применённая дважды, возвращает исходный порядок ⟹ C·C даёт единичную матрицу. Значит C⁻¹ = C (и отдельно обратную считать не нужно).</div>
     <div class="step"><b>Шаг 3. Что делает C⁻¹AC.</b> Перестановочное подобие просто <b>меняет местами строки 2↔3 и столбцы 2↔3</b> матрицы A.</div>
     <div class="step"><b>Шаг 4а. Меняем строки 2 и 3</b> в A: <br>стало: (1,2,0,1) / (2,5,3,1) / (3,0,−1,2) / (1,2,1,3).</div>
     <div class="step"><b>Шаг 4б. Меняем столбцы 2 и 3</b> (в каждой строке переставляем 2-й и 3-й элементы):</div>
@@ -1721,8 +1741,21 @@
   <div class="ex"><span class="tag">Решение по шагам</span>
     <div class="step"><b>Шаг 1. Матрица перехода</b> (столбцы — новые векторы в старом базисе): u₁=(1,0,0,0), u₂=(1,1,0,0), u₃=(1,1,1,0), u₄=(1,1,1,1):</div>
     <div style="text-align:center;margin:6px 0">C = <span class="mat"><span class="grid" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span></span></span></div>
-    <div class="step"><b>Шаг 2. Обратная.</b> Для такой «треугольной из единиц» обратная — с −1 над диагональю:</div>
+    <div class="step"><b>Шаг 2. Находим обратную C⁻¹ методом Гаусса–Жордана.</b> Приписываем справа единичную матрицу и преобразованиями строк превращаем левую часть в E — справа останется C⁻¹. Пишем [ C | E ]:</div>
+    <div style="text-align:center;margin:6px 0;font-family:ui-monospace,monospace;font-size:13px;color:#cdd7ee">
+      [ 1 1 1 1 | 1 0 0 0 ]<br>
+      [ 0 1 1 1 | 0 1 0 0 ]<br>
+      [ 0 0 1 1 | 0 0 1 0 ]<br>
+      [ 0 0 0 1 | 0 0 0 1 ]
+    </div>
+    <div class="step"><b>Обратный ход</b> (снизу вверх зануляем всё над диагональю). Матрица уже со ступеньками и единицами на диагонали, остаётся вычесть из каждой строки следующую:</div>
+    <div class="step">R₁ := R₁ − R₂ → слева [1 0 0 0], справа (1, −1, 0, 0).</div>
+    <div class="step">R₂ := R₂ − R₃ → слева [0 1 0 0], справа (0, 1, −1, 0).</div>
+    <div class="step">R₃ := R₃ − R₄ → слева [0 0 1 0], справа (0, 0, 1, −1).</div>
+    <div class="step">R₄ — без изменений: (0, 0, 0, 1).</div>
+    <div class="step">Левая часть стала E ⟹ справа — искомая обратная:</div>
     <div style="text-align:center;margin:6px 0">C⁻¹ = <span class="mat"><span class="grid" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>−1</span><span>0</span><span>0</span><span>0</span><span>1</span></span></span></div>
+    <div class="step"><b>Проверка C·C⁻¹ = E:</b> 1-я строка C (1,1,1,1) × столбцы C⁻¹: с 1-м столбцом (1,0,0,0) → 1; со 2-м (−1,1,0,0) → −1+1 = 0; с 3-м (0,−1,1,0) → −1+1 = 0; с 4-м (0,0,−1,1) → −1+1 = 0 ⟹ (1,0,0,0) ✓. Остальные строки — аналогично.</div>
     <div class="step"><b>Шаг 3. Считаем M = A·C.</b> Умножение на C справа означает: каждый столбец M — это <b>нарастающая сумма</b> столбцов A (столбец j = сумма первых j столбцов A).</div>
     <div class="step">1-й столбец M = столбец 1 A = (1,3,2,1). &nbsp;2-й = столбцы 1+2 = (3,3,7,3). &nbsp;3-й = столбцы 1+2+3 = (3,2,10,4). &nbsp;4-й = все столбцы = (4,4,11,7).</div>
     <div style="text-align:center;margin:6px 0">M = A·C = <span class="mat"><span class="grid" style="grid-template-columns:repeat(4,auto)"><span>1</span><span>3</span><span>3</span><span>4</span><span>3</span><span>3</span><span>2</span><span>4</span><span>2</span><span>7</span><span>10</span><span>11</span><span>1</span><span>3</span><span>4</span><span>7</span></span></span></div>
