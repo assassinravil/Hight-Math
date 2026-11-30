@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Векторная алгебра и геометрия — конспект</title>
+<style>
+  :root{
+    --bg:#0f1424;--panel:#161d33;--panel2:#1d2742;--ink:#e7ecf7;--muted:#9aa6c4;
+    --blue:#5b8def;--blue2:#7aa5ff;--acc:#a06bff;--gold:#ffc24b;--line:#2a3350;--ok:#39d98a;--warn:#ff8d6b;--pink:#ff7ab6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.6}
+  .app{display:flex;min-height:100vh}
+  aside{width:300px;flex:none;background:var(--panel);border-right:1px solid var(--line);height:100vh;position:sticky;top:0;overflow:auto}
+  .brand{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+  .brand a{color:var(--blue2);text-decoration:none;font-size:12.5px;font-weight:600}
+  .brand h1{margin:8px 0 0;font-size:17px}
+  .brand p{margin:3px 0 0;color:var(--muted);font-size:11.5px}
+  nav{padding:8px 8px 30px}
+  .grp{margin:6px 0}
+  .grp>button{width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:#fff;font-size:13px;font-weight:700;padding:9px 11px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .grp>button:hover{border-color:var(--blue)}
+  .grp>button .arw{color:var(--muted);font-size:11px;transition:.15s}
+  .grp.open>button .arw{transform:rotate(90deg)}
+  .grp .items{display:none;margin:4px 0 8px 6px;padding-left:8px;border-left:1px solid var(--line)}
+  .grp.open .items{display:block}
+  .items a{display:block;color:var(--ink);text-decoration:none;font-size:12.5px;padding:6px 9px;border-radius:7px;cursor:pointer;border:1px solid transparent}
+  .items a:hover{background:var(--panel2)}
+  .items a.active{background:linear-gradient(92deg,#25335c,#20294a);border-color:var(--blue);color:#fff}
+  main{flex:1;min-width:0;max-width:900px;margin:0 auto;padding:26px 34px 90px}
+  .lead{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:20px}
+  .lead h2{margin:0 0 4px;font-size:22px}
+  .lead p{margin:0;color:var(--muted);font-size:14px}
+  section{display:none}section.show{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{font-size:21px;margin:6px 0 10px}
+  h3{color:var(--blue2);font-size:18px;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  p{margin:8px 0}
+  .df{background:var(--panel);border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .df .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--acc);padding:2px 9px;border-radius:20px;margin-bottom:6px}
+  .intu{background:rgba(255,194,75,.10);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .intu .tag{display:inline-block;font-size:11px;font-weight:700;color:#1a1a1a;background:var(--gold);padding:2px 9px;border-radius:20px;margin-bottom:6px}
+  .ex{background:rgba(57,217,138,.08);border-left:3px solid var(--ok);border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0}
+  .ex .tag{display:inline-block;font-size:11px;font-weight:700;color:#04140c;background:var(--ok);padding:2px 9px;border-radius:20px;margin-bottom:8px}
+  .chk{background:rgba(57,217,138,.10);border:1px solid rgba(57,217,138,.4);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px;color:#bff0d6}.chk b{color:var(--ok)}
+  .ans{background:rgba(255,194,75,.12);border:1px solid rgba(255,194,75,.5);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px;color:#ffe6ad}.ans b{color:var(--gold)}
+  .warnbox{background:rgba(255,141,107,.10);border-left:3px solid var(--warn);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .warnbox .tag{display:inline-block;font-size:11px;font-weight:700;color:#1a1a1a;background:var(--warn);padding:2px 9px;border-radius:20px;margin-bottom:6px}
+  .note{background:rgba(91,141,239,.10);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px;color:#cdd7ee}
+  .leg{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0;font-size:13.5px;color:#cdd7ee}
+  .formula{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;text-align:center;font-size:17px;overflow-x:auto;line-height:1.9}
+  .step{margin:10px 0;padding:4px 0 4px 12px;border-left:2px solid var(--line);font-size:15px;overflow-x:auto}
+  ul,ol{margin:8px 0 8px 4px;padding-left:22px}li{margin:5px 0}
+  sub,sup{font-size:.72em}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+  th{background:var(--panel2);color:#fff;text-align:left;padding:7px 10px;border:1px solid var(--line)}
+  td{border:1px solid var(--line);padding:6px 10px}
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .22em;line-height:1.12;font-size:.95em}
+  .frac>span{display:block;padding:0 .45em}.frac>.num{padding-bottom:.06em}.frac>.den{border-top:1.6px solid currentColor;padding-top:.08em}
+  .fig{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 10px 4px;margin:16px 0}
+  .fig .cap{font-size:13px;color:var(--muted);text-align:center;padding:2px 10px 8px}
+  .task{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}.task .q{font-weight:600;margin:0 0 4px;color:#fff}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:2px 14px;margin:10px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--gold);padding:8px 0}
+  .menu-btn{display:none;position:fixed;top:12px;left:12px;z-index:30;background:var(--panel2);border:1px solid var(--line);color:#fff;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+  .backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20}
+  @media(max-width:860px){
+    .menu-btn{display:block}.backdrop.show{display:block}
+    aside{position:fixed;left:0;top:0;height:100vh;transform:translateX(-100%);transition:transform .25s ease;z-index:25;box-shadow:4px 0 20px rgba(0,0,0,.55)}
+    aside.open{transform:translateX(0)}main{padding:60px 16px 70px;max-width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<button class="menu-btn" id="menuBtn">☰ Разделы</button>
+<div class="backdrop" id="backdrop"></div>
+<aside>
+  <div class="brand">
+    <a href="index.html">← Портал</a>
+    <h1>Векторная алгебра</h1>
+    <p>Координаты · модуль · скалярное · векторное произведение</p>
+  </div>
+  <nav id="nav"></nav>
+</aside>
+<main>
+  <div class="lead">
+    <h2 id="secTitle"></h2>
+    <p id="secDesc"></p>
+  </div>
+
+<section data-group="1 · Координаты векторов" data-new="1" data-t="Система координат и разложение вектора" data-desc="Декартова и прямоугольная СК; базис i, j, k; разложение вектора a = x·i + y·j + z·k.">
+  <h2>Система координат и разложение вектора</h2>
+  <div class="df"><span class="tag">Декартова (аффинная) система координат</span>
+    <p>Это <b>точка O (начало)</b> + <b>базис</b> (e₁, e₂, e₃) — три некомпланарных вектора. В ней задаётся положение любой точки/вектора.</p>
+  </div>
+  <div class="df"><span class="tag">Прямоугольная декартова СК (ПДСК)</span>
+    <p>Частный случай: базисные векторы <b>взаимно перпендикулярны и единичной длины</b> (ортонормированы). Их обозначают <b>i, j, k</b> (оси Ox, Oy, Oz). Это самая удобная система.</p>
+  </div>
+  <div class="df"><span class="tag">Разложение вектора по базису</span>
+    <p>Любой вектор в пространстве единственным образом раскладывается:</p>
+    <div class="formula" style="font-size:16px">a = x·i + y·j + z·k, &nbsp;пишут &nbsp;a = {x; y; z}</div>
+    <p>Числа x, y, z — <b>координаты</b> вектора (его проекции на оси).</p>
+  </div>
+  <div class="ex"><span class="tag">На числах</span>
+    <p>Вектор a = 2i − 3j + k записывают как a = {2; −3; 1}. На плоскости (без k) вектор a = {4; 3} это a = 4i + 3j.</p>
+  </div>
+</section>
+
+<section data-group="1 · Координаты векторов" data-new="1" data-t="Координаты вектора AB. Модуль. Направляющие косинусы" data-desc="AB = r₂−r₁; длина |a|=√(x²+y²+z²); cos α, cos β, cos γ и их свойство.">
+  <h2>Вектор по двум точкам, длина, направление</h2>
+  <div class="df"><span class="tag">Координаты вектора AB</span>
+    <p>Если A(x₁, y₁, z₁) и B(x₂, y₂, z₂), то вектор из A в B — это «конец минус начало»:</p>
+    <div class="formula" style="font-size:15px">AB = r₂ − r₁ = {x₂ − x₁; &nbsp;y₂ − y₁; &nbsp;z₂ − z₁}</div>
+  </div>
+  <div class="ex"><span class="tag">Пример</span>
+    <p>A(1, 2, 0), B(4, 0, 3) ⟹ AB = {4−1; 0−2; 3−0} = {3; −2; 3}.</p>
+  </div>
+  <div class="df"><span class="tag">Модуль (длина) вектора</span>
+    <p>По теореме Пифагора в пространстве:</p>
+    <div class="formula" style="font-size:16px">|a| = √(x² + y² + z²)</div>
+  </div>
+  <div class="ex"><span class="tag">Пример</span>
+    <p>a = {3; −2; 3} ⟹ |a| = √(9 + 4 + 9) = √22 ≈ 4,69.</p>
+  </div>
+  <div class="df"><span class="tag">Направляющие косинусы</span>
+    <p>Это косинусы углов α, β, γ между вектором и осями Ox, Oy, Oz:</p>
+    <div class="formula" style="font-size:15px">cos α = <span class="frac"><span class="num">x</span><span class="den">|a|</span></span>, &nbsp; cos β = <span class="frac"><span class="num">y</span><span class="den">|a|</span></span>, &nbsp; cos γ = <span class="frac"><span class="num">z</span><span class="den">|a|</span></span></div>
+    <p>Они задают <b>направление</b> вектора и связаны тождеством:</p>
+    <div class="formula" style="font-size:16px">cos²α + cos²β + cos²γ = 1</div>
+  </div>
+  <div class="leg"><b>Почему = 1:</b> сложим квадраты: (x² + y² + z²)/|a|² = |a|²/|a|² = 1. Так что три направляющих косинуса не независимы — зная два, находят третий.</div>
+  <div class="ex"><span class="tag">Проверка на числах</span>
+    <p>a = {3; −2; 3}, |a| = √22. cos α = 3/√22, cos β = −2/√22, cos γ = 3/√22. Сумма квадратов: (9+4+9)/22 = 22/22 = 1 ✓.</p>
+  </div>
+</section>
+
+<section data-group="1 · Координаты векторов" data-new="1" data-t="Расстояние и деление отрезка" data-desc="Расстояние между точками = длина AB; координаты точки, делящей отрезок в отношении λ.">
+  <h2>Расстояние между точками и деление отрезка</h2>
+  <div class="df"><span class="tag">Расстояние между A и B</span>
+    <p>Это просто длина вектора AB:</p>
+    <div class="formula" style="font-size:15px">|AB| = √((x₂−x₁)² + (y₂−y₁)² + (z₂−z₁)²)</div>
+  </div>
+  <div class="ex"><span class="tag">Пример</span>
+    <p>A(1,2,0), B(4,0,3): |AB| = √(3² + (−2)² + 3²) = √22 ≈ 4,69.</p>
+  </div>
+  <div class="df"><span class="tag">Деление отрезка в отношении λ</span>
+    <p>Точка M делит AB в отношении AM : MB = λ. Её координаты:</p>
+    <div class="formula" style="font-size:15px">x = <span class="frac"><span class="num">x₁ + λx₂</span><span class="den">1 + λ</span></span>, &nbsp; y = <span class="frac"><span class="num">y₁ + λy₂</span><span class="den">1 + λ</span></span>, &nbsp; z = <span class="frac"><span class="num">z₁ + λz₂</span><span class="den">1 + λ</span></span></div>
+    <p>λ &gt; 0 — M внутри отрезка; λ &lt; 0 — вне (внешнее деление).</p>
+  </div>
+  <div class="ex"><span class="tag">Частый случай: середина отрезка (λ = 1)</span>
+    <div class="step">При λ = 1 формула даёт просто среднее: x = <span class="frac"><span class="num">x₁ + x₂</span><span class="den">2</span></span>, и так же y, z.</div>
+    <div class="step">Для A(1,2,0), B(4,0,3): середина = (<span class="frac"><span class="num">1+4</span><span class="den">2</span></span>, <span class="frac"><span class="num">2+0</span><span class="den">2</span></span>, <span class="frac"><span class="num">0+3</span><span class="den">2</span></span>) = (2,5; 1; 1,5).</div>
+  </div>
+</section>
+
+<section data-group="2 · Скалярное произведение" data-new="1" data-t="Скалярное произведение: определение и свойства" data-desc="a·b = |a||b|cosφ; геометрия (проекция); свойства; критерий перпендикулярности.">
+  <h2>Скалярное произведение векторов</h2>
+  <div class="df"><span class="tag">Определение</span>
+    <p>Скалярное произведение двух векторов — это <b>число</b>, равное произведению их длин на косинус угла между ними:</p>
+    <div class="formula" style="font-size:16px">a · b = |a|·|b|·cos φ</div>
+    <p>где φ — угол между векторами.</p>
+  </div>
+  <div class="intu"><span class="tag">Геометрический смысл (проекция)</span>
+    <p>|b|·cos φ — это длина <b>проекции</b> b на направление a. Значит a·b = |a| × (проекция b на a). Скалярное произведение показывает, «насколько векторы смотрят в одну сторону».</p>
+  </div>
+  <div class="fig">
+<svg viewBox="0 0 420 240" width="100%" style="max-width:420px;display:block;margin:8px auto;background:#0b1020;border-radius:12px;border:1px solid #2a3350">
+<line x1="60" y1="200" x2="400" y2="200" stroke="#46567f" stroke-width="1.2"/>
+<line x1="60" y1="20" x2="60" y2="220" stroke="#46567f" stroke-width="1.2"/>
+<line x1="240" y1="70" x2="240" y2="200" stroke="#cdd7ee" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="60" y1="200" x2="240" y2="200" stroke="#ffc24b" stroke-width="3"/>
+<line x1="60" y1="200" x2="340" y2="200" stroke="#5b8def" stroke-width="2.6"/><polygon points="340,200 331,196 331,204" fill="#5b8def"/>
+<line x1="60" y1="200" x2="240" y2="70" stroke="#39d98a" stroke-width="2.8"/><polygon points="240,70 237,80 231,74" fill="#39d98a"/>
+<path d="M 95 200 A 35 35 0 0 0 85 180" fill="none" stroke="#ffc24b" stroke-width="1.3"/>
+<text x="98" y="190" fill="#ffc24b" font-size="13" font-family="monospace">φ</text>
+<text x="345" y="205" fill="#5b8def" font-size="13" font-family="monospace">a</text>
+<text x="243" y="66" fill="#39d98a" font-size="13" font-family="monospace">b</text>
+<text x="120" y="218" fill="#ffc24b" font-size="11" font-family="monospace">проекция b на a = |b|cosφ</text>
+</svg>
+    <div class="cap">a·b = |a| · (проекция b на a). Если b «наклонён», берётся только та часть, что вдоль a.</div>
+  </div>
+  <div class="df"><span class="tag">Свойства</span>
+    <ol>
+      <li><b>a · b = 0 ⟺ a ⊥ b</b> (перпендикулярны), т.к. cos 90° = 0. (Либо один из векторов нулевой.)</li>
+      <li><b>Коммутативность:</b> a · b = b · a.</li>
+      <li><b>Вынос числа:</b> (λa)·b = λ(a·b).</li>
+      <li><b>Распределительность:</b> a·(b + c) = a·b + a·c.</li>
+      <li><b>Скалярный квадрат:</b> a · a = |a|² (угол 0, cos 0 = 1).</li>
+    </ol>
+  </div>
+</section>
+
+<section data-group="2 · Скалярное произведение" data-new="1" data-t="Скалярное в координатах и приложения" data-desc="a·b = x₁x₂+y₁y₂+z₁z₂; угол между векторами, проекция, работа силы — с примерами.">
+  <h2>Скалярное произведение в координатах</h2>
+  <div class="df"><span class="tag">Формула в координатах (ПДСК)</span>
+    <p>Если a = {x₁; y₁; z₁}, b = {x₂; y₂; z₂}, то</p>
+    <div class="formula" style="font-size:16px">a · b = x₁x₂ + y₁y₂ + z₁z₂</div>
+    <p>(перемножили одноимённые координаты и сложили).</p>
+  </div>
+  <div class="leg"><b>Откуда.</b> a·b = (x₁i + y₁j + z₁k)·(x₂i + y₂j + z₂k). Раскрываем скобки: i·i = j·j = k·k = 1 (длина 1, угол 0), а i·j = i·k = j·k = 0 (перпендикулярны). Остаётся x₁x₂ + y₁y₂ + z₁z₂.</div>
+
+  <h3>Приложение 1: угол между векторами</h3>
+  <div class="formula" style="font-size:15px">cos φ = <span class="frac"><span class="num">a · b</span><span class="den">|a|·|b|</span></span> = <span class="frac"><span class="num">x₁x₂ + y₁y₂ + z₁z₂</span><span class="den">√(x₁²+y₁²+z₁²)·√(x₂²+y₂²+z₂²)</span></span></div>
+  <div class="ex"><span class="tag">Пример: угол между a = {1;2;2} и b = {2;1;2}</span>
+    <div class="step"><b>Шаг 1.</b> a·b = 1·2 + 2·1 + 2·2 = 2 + 2 + 4 = 8.</div>
+    <div class="step"><b>Шаг 2.</b> |a| = √(1+4+4) = 3, |b| = √(4+1+4) = 3.</div>
+    <div class="step"><b>Шаг 3.</b> cos φ = 8/(3·3) = 8/9 ≈ 0,889 ⟹ φ ≈ 27,3°.</div>
+  </div>
+  <div class="ex"><span class="tag">Проверка перпендикулярности: a = {1;2;2}, b = {2;0;−1}</span>
+    <div class="step">a·b = 1·2 + 2·0 + 2·(−1) = 2 + 0 − 2 = 0 ⟹ векторы <b>перпендикулярны</b> (φ = 90°).</div>
+  </div>
+
+  <h3>Приложение 2: проекция вектора</h3>
+  <div class="formula" style="font-size:15px">пр<sub>a</sub> b = <span class="frac"><span class="num">a · b</span><span class="den">|a|</span></span></div>
+  <div class="ex"><span class="tag">Пример</span>
+    <p>Для a = {1;2;2} (|a|=3) и b = {2;1;2}: пр<sub>a</sub>b = <span class="frac"><span class="num">8</span><span class="den">3</span></span> ≈ 2,67.</p>
+  </div>
+
+  <h3>Приложение 3: работа силы (физика)</h3>
+  <div class="df"><span class="tag">Формула</span>
+    <p>Работа постоянной силы F на перемещении S — это скалярное произведение:</p>
+    <div class="formula" style="font-size:15px">A = F · S = |F|·|S|·cos α</div>
+    <p>где α — угол между силой и перемещением. Если сила перпендикулярна движению (α = 90°), работа = 0.</p>
+  </div>
+  <div class="ex"><span class="tag">Пример</span>
+    <p>Сила F = {3; 0; 4} (|F| = 5 Н) тянет тело на перемещение S = {2; 0; 0} (2 м вдоль Ox). Работа A = 3·2 + 0·0 + 4·0 = <b>6 Дж</b>. (Только составляющая силы вдоль движения совершает работу.)</p>
+  </div>
+</section>
+
+<section data-group="2 · Скалярное произведение" data-new="1" data-t="Векторное произведение (введение)" data-desc="Ориентация тройки векторов (правая/левая); что такое векторное произведение — обзор перед следующей лекцией.">
+  <h2>Векторное произведение — введение</h2>
+  <div class="intu"><span class="tag">Два вида умножения векторов</span>
+    <p>В векторной алгебре два способа «умножить» векторы: <b>скалярное</b> (результат — число, разобрали выше) и <b>векторное</b> (результат — новый <b>вектор</b>). Сначала нужно понять ориентацию тройки векторов.</p>
+  </div>
+  <div class="df"><span class="tag">Ориентация тройки (a, b, c)</span>
+    <p>Тройка некомпланарных векторов <b>правая</b> (положительно ориентированная), если, глядя с конца третьего вектора c, кратчайший поворот от a к b виден <b>против</b> часовой стрелки. Если <b>по</b> часовой — тройка <b>левая</b> (отрицательная).</p>
+  </div>
+  <div class="note">Правило правой руки: большой палец — c, а поворот остальных пальцев от a к b. Стандартный базис (i, j, k) — правая тройка. Это понадобится для определения векторного произведения на следующей лекции (его направление задаётся именно ориентацией).</div>
+  <div class="warnbox"><span class="tag">Что дальше</span>
+    <p>Полное определение векторного произведения (a × b: длина = |a||b|sin φ = площадь параллелограмма, направление ⊥ обоим по правилу правой руки), его свойства и координатная формула — добавим, когда будет следующая лекция.</p>
+  </div>
+</section>
+
+</main>
+</div>
+<script>
+const secs=[...document.querySelectorAll('section')];
+const nav=document.getElementById('nav');
+const titleEl=document.getElementById('secTitle');
+const descEl=document.getElementById('secDesc');
+const order=[], map={};
+secs.forEach((s,i)=>{const g=s.dataset.group||'Разное'; if(!map[g]){map[g]=[];order.push(g);} map[g].push(i);});
+const links=[];
+order.forEach(g=>{
+  const grp=document.createElement('div');grp.className='grp';grp.dataset.g=g;
+  const btn=document.createElement('button');btn.innerHTML='<span>'+g+'</span><span class="arw">▶</span>';
+  const items=document.createElement('div');items.className='items';
+  map[g].forEach(i=>{const a=document.createElement('a');a.textContent=secs[i].dataset.t;if(secs[i].dataset.new){const nb=document.createElement('span');nb.textContent=' NEW';nb.style.cssText='color:#39d98a;font-size:9px;font-weight:700;vertical-align:super';a.appendChild(nb);}a.onclick=()=>show(i);items.appendChild(a);links[i]=a;});
+  btn.onclick=()=>grp.classList.toggle('open');
+  grp.appendChild(btn);grp.appendChild(items);nav.appendChild(grp);
+});
+const groupEls=[...document.querySelectorAll('.grp')];
+function show(i){
+  secs.forEach((s,k)=>s.classList.toggle('show',k===i));
+  links.forEach((a,k)=>a&&a.classList.toggle('active',k===i));
+  const g=secs[i].dataset.group;
+  groupEls.forEach(el=>{ if(el.dataset.g===g) el.classList.add('open'); });
+  titleEl.textContent=secs[i].dataset.t;
+  descEl.textContent=secs[i].dataset.desc||'';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+if(groupEls[0]) groupEls[0].classList.add('open');
+show(0);
+(function(){var mb=document.getElementById('menuBtn'),bd=document.getElementById('backdrop'),as=document.querySelector('aside');function cl(){if(as)as.classList.remove('open');if(bd)bd.classList.remove('show');}if(mb)mb.onclick=function(){as.classList.add('open');bd.classList.add('show');};if(bd)bd.onclick=cl;document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',cl);});})();
+</script>
+</body>
+</html>

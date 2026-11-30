@@ -88,7 +88,7 @@
     <p id="secDesc"></p>
   </div>
 
-<section data-group="1 · Основы" data-new="1" data-t="Первообразная и интеграл" data-desc="Что такое первообразная и неопределённый интеграл; почему появляется +C; таблица интегралов.">
+<section data-group="1 · Основы" data-t="Первообразная и интеграл" data-desc="Что такое первообразная и неопределённый интеграл; почему появляется +C; таблица интегралов.">
   <h2>Первообразная и неопределённый интеграл</h2>
   <div class="intu"><span class="tag">Идея</span>
     <p>Интегрирование — <b>обратная операция</b> к дифференцированию. Производная по функции даёт скорость; интеграл по скорости восстанавливает функцию.</p>
@@ -111,6 +111,9 @@
     <tr><td>∫ aˣ dx</td><td><span class="frac"><span class="num">aˣ</span><span class="den">ln a</span></span> + C</td><td>∫ <span class="frac"><span class="num">dx</span><span class="den">cos²x</span></span></td><td>tg x + C</td></tr>
     <tr><td>∫ eˣ dx</td><td>eˣ + C</td><td>∫ <span class="frac"><span class="num">dx</span><span class="den">sin²x</span></span></td><td>−ctg x + C</td></tr>
     <tr><td>∫ <span class="frac"><span class="num">dx</span><span class="den">x²+a²</span></span></td><td><span class="frac"><span class="num">1</span><span class="den">a</span></span> arctg <span class="frac"><span class="num">x</span><span class="den">a</span></span> + C</td><td>∫ <span class="frac"><span class="num">dx</span><span class="den">√(a²−x²)</span></span></td><td>arcsin <span class="frac"><span class="num">x</span><span class="den">a</span></span> + C</td></tr>
+    <tr><td>∫ <span class="frac"><span class="num">dx</span><span class="den">x²−a²</span></span></td><td><span class="frac"><span class="num">1</span><span class="den">2a</span></span> ln|<span class="frac"><span class="num">x−a</span><span class="den">x+a</span></span>| + C</td><td>∫ <span class="frac"><span class="num">dx</span><span class="den">√(x²±a²)</span></span></td><td>ln|x + √(x²±a²)| + C</td></tr>
+    <tr><td>∫ tg x dx</td><td>−ln|cos x| + C</td><td>∫ ctg x dx</td><td>ln|sin x| + C</td></tr>
+    <tr><td>∫ <span class="frac"><span class="num">dx</span><span class="den">cos x</span></span></td><td>ln|tg(<span class="frac"><span class="num">x</span><span class="den">2</span></span>+<span class="frac"><span class="num">π</span><span class="den">4</span></span>)| + C</td><td>∫ <span class="frac"><span class="num">dx</span><span class="den">sin x</span></span></td><td>ln|tg<span class="frac"><span class="num">x</span><span class="den">2</span></span>| + C</td></tr>
   </table>
   <div class="ex"><span class="tag">Пример со степенями</span>
     <div class="step">∫ (x⁵ + x² + 8√x) dx — интегрируем каждое слагаемое по правилу ∫xⁿ = x<sup>n+1</sup>/(n+1):</div>
@@ -118,9 +121,17 @@
     <div class="step"><b>Ответ:</b> <span class="frac"><span class="num">x⁶</span><span class="den">6</span></span> + <span class="frac"><span class="num">x³</span><span class="den">3</span></span> + <span class="frac"><span class="num">16</span><span class="den">3</span></span>x<sup>3/2</sup> + C.</div>
     <div class="chk"><b>Проверка:</b> продифференцируем ответ — получим x⁵ + x² + 8x<sup>1/2</sup> = подынтегральная функция ✓. <b>Интеграл всегда проверяют дифференцированием.</b></div>
   </div>
+
+  <h3>Свойства неопределённого интеграла</h3>
+  <div class="df"><span class="tag">Линейность (главное свойство)</span>
+    <p>Постоянный множитель выносят, а сумму интегрируют почленно:</p>
+    <div class="formula" style="font-size:15px">∫(α·f(x) + β·g(x)) dx = α∫f(x)dx + β∫g(x)dx</div>
+    <p>Именно поэтому в примере выше мы интегрировали каждое слагаемое отдельно.</p>
+  </div>
+  <div class="note">Ещё два «очевидных» свойства (интеграл и производная — обратны друг другу): &nbsp;(∫f dx)′ = f(x) &nbsp;и&nbsp; ∫F′(x)dx = F(x) + C. Берём интеграл и тут же производную — возвращаемся к исходному (с точностью до C).</div>
 </section>
 
-<section data-group="2 · Методы" data-new="1" data-t="Замена переменной" data-desc="Метод подстановки: вводим t, пересчитываем dx, сводим к табличному. Разборы sin(3x−2), tg x.">
+<section data-group="2 · Методы" data-t="Замена переменной" data-desc="Метод подстановки: вводим t, пересчитываем dx, сводим к табличному. Разборы sin(3x−2), tg x.">
   <h2>Метод замены переменной (подстановка)</h2>
   <div class="df"><span class="tag">Суть</span>
     <p>Если под интегралом «спрятана» сложная функция, вводим новую переменную t = φ(x), выражаем dx через dt и сводим интеграл к табличному:</p>
@@ -146,7 +157,7 @@
     </details></div>
 </section>
 
-<section data-group="2 · Методы" data-new="1" data-t="Интегрирование по частям" data-desc="Формула ∫u dv = uv − ∫v du; как выбирать u и dv; разборы ∫x cos x, ∫x eˣ.">
+<section data-group="2 · Методы" data-t="Интегрирование по частям" data-desc="Формула ∫u dv = uv − ∫v du; как выбирать u и dv; разборы ∫x cos x, ∫x eˣ.">
   <h2>Интегрирование по частям</h2>
   <div class="df"><span class="tag">Формула</span>
     <div class="formula" style="font-size:17px">∫ u dv = u·v − ∫ v du</div>
@@ -174,6 +185,93 @@
       <div class="step">∫ ln x dx = x·ln x − ∫ x·<span class="frac"><span class="num">1</span><span class="den">x</span></span> dx = x ln x − ∫ dx = <b>x ln x − x + C</b>.</div>
       <div class="step"><b>Проверка:</b> (x ln x − x)′ = ln x + 1 − 1 = ln x ✓.</div>
     </details></div>
+</section>
+
+<section data-group="2 · Методы" data-new="1" data-t="Внесение под знак дифференциала" data-desc="Приём: часть выражения загоняем под d(…); правило ∫f(ax+b)dx = (1/a)F(ax+b); разборы.">
+  <h2>Внесение под знак дифференциала</h2>
+  <div class="df"><span class="tag">Идея</span>
+    <p>Это «быстрая» замена: замечаем, что множитель перед dx — это производная чего-то, и загоняем его <b>под знак дифференциала</b>, пользуясь d(u) = u′·dx. Тогда интеграл сразу становится табличным.</p>
+  </div>
+  <div class="df"><span class="tag">Частный полезный случай — линейная замена</span>
+    <p>Если F — первообразная для f, то</p>
+    <div class="formula" style="font-size:16px">∫ f(ax + b) dx = <span class="frac"><span class="num">1</span><span class="den">a</span></span>·F(ax + b) + C</div>
+    <p>(потому что d(ax+b) = a·dx, то есть dx = <span class="frac"><span class="num">1</span><span class="den">a</span></span>d(ax+b)).</p>
+  </div>
+  <div class="ex"><span class="tag">Разбор 1: ∫ <sup>3</sup>√(5x+7)² dx</span>
+    <div class="step"><b>Шаг 1.</b> Перепишем корень как степень: <sup>3</sup>√(5x+7)² = (5x+7)<sup>2/3</sup>.</div>
+    <div class="step"><b>Шаг 2. Вносим под дифференциал:</b> dx = <span class="frac"><span class="num">1</span><span class="den">5</span></span>d(5x+7). Обозначим t = 5x+7.</div>
+    <div class="step"><b>Шаг 3.</b> ∫ t<sup>2/3</sup>·<span class="frac"><span class="num">1</span><span class="den">5</span></span>dt = <span class="frac"><span class="num">1</span><span class="den">5</span></span>·<span class="frac"><span class="num">t<sup>5/3</sup></span><span class="den">5/3</span></span> = <span class="frac"><span class="num">1</span><span class="den">5</span></span>·<span class="frac"><span class="num">3</span><span class="den">5</span></span>t<sup>5/3</sup> = <span class="frac"><span class="num">3</span><span class="den">25</span></span>t<sup>5/3</sup>.</div>
+    <div class="step"><b>Шаг 4. Возвращаем x:</b> = <span class="frac"><span class="num">3</span><span class="den">25</span></span><sup>3</sup>√(5x+7)⁵ + C.</div>
+  </div>
+  <div class="ex"><span class="tag">Разбор 2: ∫ 2<sup>3x+5</sup> dx (линейная замена)</span>
+    <div class="step"><b>Шаг 1.</b> f(u) = 2ᵘ, её первообразная 2ᵘ/ln 2. Здесь u = 3x+5, a = 3.</div>
+    <div class="step"><b>Шаг 2. По формуле</b> ∫f(ax+b)dx = (1/a)F(ax+b): &nbsp;= <span class="frac"><span class="num">1</span><span class="den">3</span></span>·<span class="frac"><span class="num">2<sup>3x+5</sup></span><span class="den">ln 2</span></span> + C.</div>
+    <div class="chk"><b>Проверка:</b> (⅓·2³ˣ⁺⁵/ln2)′ = ⅓·2³ˣ⁺⁵·ln2·3/ln2 = 2³ˣ⁺⁵ ✓.</div>
+  </div>
+  <div class="ex"><span class="tag">Разбор 3: ∫ <span class="frac"><span class="num">x³</span><span class="den">1 + x⁸</span></span> dx (замена t = x⁴)</span>
+    <div class="step"><b>Шаг 1.</b> Замечаем: x⁸ = (x⁴)², а x³ «почти» производная x⁴. Берём t = x⁴ ⟹ dt = 4x³dx ⟹ x³dx = <span class="frac"><span class="num">1</span><span class="den">4</span></span>dt.</div>
+    <div class="step"><b>Шаг 2.</b> ∫ <span class="frac"><span class="num">x³dx</span><span class="den">1+(x⁴)²</span></span> = <span class="frac"><span class="num">1</span><span class="den">4</span></span>∫ <span class="frac"><span class="num">dt</span><span class="den">1+t²</span></span> = <span class="frac"><span class="num">1</span><span class="den">4</span></span>arctg t + C.</div>
+    <div class="step"><b>Шаг 3. Возвращаем:</b> = <span class="frac"><span class="num">1</span><span class="den">4</span></span>arctg(x⁴) + C.</div>
+    <div class="chk"><b>Проверка:</b> (¼arctg x⁴)′ = ¼·<span class="frac"><span class="num">1</span><span class="den">1+x⁸</span></span>·4x³ = <span class="frac"><span class="num">x³</span><span class="den">1+x⁸</span></span> ✓.</div>
+  </div>
+</section>
+
+<section data-group="3 · Рациональные дроби" data-new="1" data-t="Простейшие (элементарные) дроби" data-desc="Четыре типа простейших дробей и их интегралы — кирпичики для любой рациональной дроби.">
+  <h2>Простейшие дроби — четыре типа</h2>
+  <div class="intu"><span class="tag">Зачем они</span>
+    <p>Любую рациональную дробь (отношение многочленов) раскладывают в <b>сумму простейших</b> — и каждую из них уже умеют интегрировать. Вот эти четыре «кирпичика»:</p>
+  </div>
+  <table>
+    <tr><th>Тип</th><th>Дробь</th><th>Интеграл</th></tr>
+    <tr><td>I</td><td><span class="frac"><span class="num">1</span><span class="den">x − a</span></span></td><td>ln|x − a| + C</td></tr>
+    <tr><td>II</td><td><span class="frac"><span class="num">1</span><span class="den">(x − a)<sup>k</sup></span></span>, k ≥ 2</td><td><span class="frac"><span class="num">1</span><span class="den">(1−k)(x−a)<sup>k−1</sup></span></span> + C</td></tr>
+    <tr><td>III</td><td><span class="frac"><span class="num">Mx + N</span><span class="den">x² + px + q</span></span> (p²−4q &lt; 0)</td><td>через выделение полного квадрата → ln(…) и arctg(…)</td></tr>
+    <tr><td>IV</td><td><span class="frac"><span class="num">Mx + N</span><span class="den">(x² + px + q)<sup>k</sup></span></span>, k ≥ 2</td><td>выделение квадрата + рекуррентная формула</td></tr>
+  </table>
+  <div class="ex"><span class="tag">Разбор типа III: ∫ <span class="frac"><span class="num">2x + 1</span><span class="den">x² + 2x + 3</span></span> dx</span>
+    <div class="step"><b>Шаг 1. Выделяем полный квадрат</b> в знаменателе: x² + 2x + 3 = (x+1)² + 2.</div>
+    <div class="step"><b>Шаг 2. Замена</b> t = x+1 ⟹ dt = dx, и 2x+1 = 2(t−1)+1 = 2t − 1.</div>
+    <div class="step"><b>Шаг 3.</b> ∫ <span class="frac"><span class="num">2t − 1</span><span class="den">t² + 2</span></span> dt = 2∫ <span class="frac"><span class="num">t dt</span><span class="den">t²+2</span></span> − ∫ <span class="frac"><span class="num">dt</span><span class="den">t²+2</span></span>.</div>
+    <div class="step"><b>Первый:</b> 2∫t dt/(t²+2) = ∫d(t²+2)/(t²+2) = ln(t²+2). &nbsp;<b>Второй:</b> ∫dt/(t²+(√2)²) = <span class="frac"><span class="num">1</span><span class="den">√2</span></span>arctg<span class="frac"><span class="num">t</span><span class="den">√2</span></span>.</div>
+    <div class="step"><b>Ответ:</b> = ln(x² + 2x + 3) − <span class="frac"><span class="num">1</span><span class="den">√2</span></span>arctg<span class="frac"><span class="num">x+1</span><span class="den">√2</span></span> + C.</div>
+  </div>
+</section>
+
+<section data-group="3 · Рациональные дроби" data-new="1" data-t="Интегрирование рациональных дробей" data-desc="Правильная/неправильная дробь, деление уголком, разложение на простейшие (метод неопр. коэффициентов) — полные разборы.">
+  <h2>Интегрирование рациональной дроби P(x)/Q(x)</h2>
+  <div class="df"><span class="tag">Правильная и неправильная</span>
+    <p>Дробь P(x)/Q(x) <b>правильная</b>, если степень числителя <b>меньше</b> степени знаменателя; иначе <b>неправильная</b>.</p>
+  </div>
+  <div class="df"><span class="tag">Алгоритм</span>
+    <ol>
+      <li>Если дробь <b>неправильная</b> — сначала поделить «уголком», выделив целую часть (многочлен) + правильную дробь.</li>
+      <li>Знаменатель <b>разложить на множители</b> (линейные (x−a) и квадратичные x²+px+q).</li>
+      <li><b>Разложить на простейшие</b> дроби с неизвестными коэффициентами A, B, C, …</li>
+      <li>Найти коэффициенты (подстановкой удобных x или приравниванием коэффициентов при степенях).</li>
+      <li>Проинтегрировать каждую простейшую дробь по таблице.</li>
+    </ol>
+  </div>
+  <div class="ex"><span class="tag">Полный разбор: ∫ <span class="frac"><span class="num">dx</span><span class="den">x³ − 3x² + 2x</span></span></span>
+    <div class="step"><b>Шаг 1. Раскладываем знаменатель:</b> x³ − 3x² + 2x = x(x² − 3x + 2) = x(x−1)(x−2).</div>
+    <div class="step"><b>Шаг 2. Дробь правильная</b> (числитель степени 0, знаменатель 3). Раскладываем на простейшие:</div>
+    <div class="formula" style="font-size:15px"><span class="frac"><span class="num">1</span><span class="den">x(x−1)(x−2)</span></span> = <span class="frac"><span class="num">A</span><span class="den">x</span></span> + <span class="frac"><span class="num">B</span><span class="den">x−1</span></span> + <span class="frac"><span class="num">C</span><span class="den">x−2</span></span></div>
+    <div class="step"><b>Шаг 3.</b> Умножаем на знаменатель: 1 = A(x−1)(x−2) + Bx(x−2) + Cx(x−1).</div>
+    <div class="step"><b>Шаг 4. Подставляем удобные x</b> (корни знаменателя — обнуляют лишние слагаемые):</div>
+    <div class="step">x = 0: 1 = A(−1)(−2) = 2A ⟹ A = <span class="frac"><span class="num">1</span><span class="den">2</span></span>. &nbsp; x = 1: 1 = B·1·(−1) = −B ⟹ B = −1. &nbsp; x = 2: 1 = C·2·1 = 2C ⟹ C = <span class="frac"><span class="num">1</span><span class="den">2</span></span>.</div>
+    <div class="step"><b>Шаг 5. Интегрируем каждую:</b> ∫(<span class="frac"><span class="num">1/2</span><span class="den">x</span></span> − <span class="frac"><span class="num">1</span><span class="den">x−1</span></span> + <span class="frac"><span class="num">1/2</span><span class="den">x−2</span></span>)dx.</div>
+    <div class="ans"><b>Ответ:</b> <span class="frac"><span class="num">1</span><span class="den">2</span></span>ln|x| − ln|x−1| + <span class="frac"><span class="num">1</span><span class="den">2</span></span>ln|x−2| + C.</div>
+    <div class="chk"><b>Проверка:</b> продифференцировав, собираем дроби к общему знаменателю x(x−1)(x−2) — получится 1/(x³−3x²+2x) ✓.</div>
+  </div>
+  <div class="ex"><span class="tag">Со квадратичным множителем: ∫ <span class="frac"><span class="num">dx</span><span class="den">x³ − 1</span></span></span>
+    <div class="step"><b>Шаг 1. Раскладываем:</b> x³ − 1 = (x − 1)(x² + x + 1). Квадрат x²+x+1 неразложим (дискриминант 1−4 &lt; 0).</div>
+    <div class="step"><b>Шаг 2. Разложение</b> (к линейному — константа, к квадратичному — линейный числитель):</div>
+    <div class="formula" style="font-size:15px"><span class="frac"><span class="num">1</span><span class="den">(x−1)(x²+x+1)</span></span> = <span class="frac"><span class="num">A</span><span class="den">x−1</span></span> + <span class="frac"><span class="num">Bx + C</span><span class="den">x²+x+1</span></span></div>
+    <div class="step"><b>Шаг 3.</b> 1 = A(x²+x+1) + (Bx+C)(x−1).</div>
+    <div class="step">x = 1: 1 = A·3 ⟹ A = <span class="frac"><span class="num">1</span><span class="den">3</span></span>. &nbsp;При x²: A + B = 0 ⟹ B = −<span class="frac"><span class="num">1</span><span class="den">3</span></span>. &nbsp;При x⁰: A − C = 1 ⟹ C = A − 1 = −<span class="frac"><span class="num">2</span><span class="den">3</span></span>.</div>
+    <div class="step"><b>Шаг 4. Интеграл распадается:</b> <span class="frac"><span class="num">1</span><span class="den">3</span></span>∫<span class="frac"><span class="num">dx</span><span class="den">x−1</span></span> − <span class="frac"><span class="num">1</span><span class="den">3</span></span>∫<span class="frac"><span class="num">x + 2</span><span class="den">x²+x+1</span></span>dx.</div>
+    <div class="step"><b>Первый:</b> = <span class="frac"><span class="num">1</span><span class="den">3</span></span>ln|x−1|. <b>Второй</b> (тип III, через полный квадрат x²+x+1 = (x+½)²+¾): = <span class="frac"><span class="num">1</span><span class="den">2</span></span>ln(x²+x+1) + √3·arctg<span class="frac"><span class="num">2x+1</span><span class="den">√3</span></span>.</div>
+    <div class="ans"><b>Ответ:</b> <span class="frac"><span class="num">1</span><span class="den">3</span></span>ln|x−1| − <span class="frac"><span class="num">1</span><span class="den">6</span></span>ln(x²+x+1) − <span class="frac"><span class="num">√3</span><span class="den">3</span></span>arctg<span class="frac"><span class="num">2x+1</span><span class="den">√3</span></span> + C.</div>
+  </div>
 </section>
 
 </main>
