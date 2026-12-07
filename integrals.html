@@ -187,7 +187,7 @@
     </details></div>
 </section>
 
-<section data-group="2 · Методы" data-new="1" data-t="Внесение под знак дифференциала" data-desc="Приём: часть выражения загоняем под d(…); правило ∫f(ax+b)dx = (1/a)F(ax+b); разборы.">
+<section data-group="2 · Методы" data-t="Внесение под знак дифференциала" data-desc="Приём: часть выражения загоняем под d(…); правило ∫f(ax+b)dx = (1/a)F(ax+b); разборы.">
   <h2>Внесение под знак дифференциала</h2>
   <div class="df"><span class="tag">Идея</span>
     <p>Это «быстрая» замена: замечаем, что множитель перед dx — это производная чего-то, и загоняем его <b>под знак дифференциала</b>, пользуясь d(u) = u′·dx. Тогда интеграл сразу становится табличным.</p>
@@ -216,7 +216,7 @@
   </div>
 </section>
 
-<section data-group="3 · Рациональные дроби" data-new="1" data-t="Простейшие (элементарные) дроби" data-desc="Четыре типа простейших дробей и их интегралы — кирпичики для любой рациональной дроби.">
+<section data-group="3 · Рациональные дроби" data-new="1" data-t="Простейшие (элементарные) дроби" data-desc="Четыре типа простейших дробей; откуда в III типе берутся ln и arctg — два табличных факта, с полным разбором.">
   <h2>Простейшие дроби — четыре типа</h2>
   <div class="intu"><span class="tag">Зачем они</span>
     <p>Любую рациональную дробь (отношение многочленов) раскладывают в <b>сумму простейших</b> — и каждую из них уже умеют интегрировать. Вот эти четыре «кирпичика»:</p>
@@ -228,16 +228,28 @@
     <tr><td>III</td><td><span class="frac"><span class="num">Mx + N</span><span class="den">x² + px + q</span></span> (p²−4q &lt; 0)</td><td>через выделение полного квадрата → ln(…) и arctg(…)</td></tr>
     <tr><td>IV</td><td><span class="frac"><span class="num">Mx + N</span><span class="den">(x² + px + q)<sup>k</sup></span></span>, k ≥ 2</td><td>выделение квадрата + рекуррентная формула</td></tr>
   </table>
-  <div class="ex"><span class="tag">Разбор типа III: ∫ <span class="frac"><span class="num">2x + 1</span><span class="den">x² + 2x + 3</span></span> dx</span>
-    <div class="step"><b>Шаг 1. Выделяем полный квадрат</b> в знаменателе: x² + 2x + 3 = (x+1)² + 2.</div>
-    <div class="step"><b>Шаг 2. Замена</b> t = x+1 ⟹ dt = dx, и 2x+1 = 2(t−1)+1 = 2t − 1.</div>
-    <div class="step"><b>Шаг 3.</b> ∫ <span class="frac"><span class="num">2t − 1</span><span class="den">t² + 2</span></span> dt = 2∫ <span class="frac"><span class="num">t dt</span><span class="den">t²+2</span></span> − ∫ <span class="frac"><span class="num">dt</span><span class="den">t²+2</span></span>.</div>
-    <div class="step"><b>Первый:</b> 2∫t dt/(t²+2) = ∫d(t²+2)/(t²+2) = ln(t²+2). &nbsp;<b>Второй:</b> ∫dt/(t²+(√2)²) = <span class="frac"><span class="num">1</span><span class="den">√2</span></span>arctg<span class="frac"><span class="num">t</span><span class="den">√2</span></span>.</div>
-    <div class="step"><b>Ответ:</b> = ln(x² + 2x + 3) − <span class="frac"><span class="num">1</span><span class="den">√2</span></span>arctg<span class="frac"><span class="num">x+1</span><span class="den">√2</span></span> + C.</div>
+  <div class="intu"><span class="tag">Откуда берутся ln и arctg? Да, это по таблице — два факта</span>
+    <p>В III типе ответ <b>всегда</b> состоит из логарифма и арктангенса. Это не магия: любая дробь III типа раскладывается на две части, и каждая из них — <b>готовая табличная формула</b>:</p>
+    <table>
+      <tr><th>Табличный факт</th><th>Формула</th><th>Когда появляется</th></tr>
+      <tr><td><b>Логарифм</b></td><td>∫ <span class="frac"><span class="num">f′(x)</span><span class="den">f(x)</span></span> dx = ln|f(x)| + C</td><td>когда в числителе стоит <b>производная знаменателя</b></td></tr>
+      <tr><td><b>Арктангенс</b></td><td>∫ <span class="frac"><span class="num">dt</span><span class="den">t² + a²</span></span> = <span class="frac"><span class="num">1</span><span class="den">a</span></span> arctg <span class="frac"><span class="num">t</span><span class="den">a</span></span> + C</td><td>когда остаётся <b>чистая константа</b> в числителе</td></tr>
+    </table>
+    <p>Весь приём типа III — это «подогнать» числитель так, чтобы <b>кусок стал производной знаменателя</b> (даст ln), а <b>остаток</b> оказался константой над «t² + a²» (даст arctg). Производная от x²+px+q равна 2x+p, поэтому число перед логарифмом — это коэффициент, с которым мы собрали 2x+p.</p>
+  </div>
+  <div class="ex"><span class="tag">Разбор типа III (с лекции): ∫ <span class="frac"><span class="num">2x + 1</span><span class="den">x² − 2x + 3</span></span> dx</span>
+    <div class="step"><b>Шаг 1. Выделяем полный квадрат</b> в знаменателе: x² − 2x + 3 = (x−1)² + 2. Дискриминант 4−12 &lt; 0 ⟹ это действительно III тип.</div>
+    <div class="step"><b>Шаг 2. Замена</b> t = x−1 ⟹ dt = dx, x = t+1, и числитель 2x+1 = 2(t+1)+1 = 2t + 3.</div>
+    <div class="step"><b>Шаг 3. Разбиваем числитель на «производную + константу».</b> Производная знаменателя t²+2 равна 2t. В числителе уже есть ровно 2t, а лишняя константа +3 уходит во второй интеграл:</div>
+    <div class="formula" style="font-size:15px">∫ <span class="frac"><span class="num">2t + 3</span><span class="den">t² + 2</span></span> dt = <span style="color:var(--ok)">∫ <span class="frac"><span class="num">2t</span><span class="den">t²+2</span></span> dt</span> + <span style="color:var(--gold)">3∫ <span class="frac"><span class="num">dt</span><span class="den">t²+2</span></span></span></div>
+    <div class="step"><b>Первый кусок → логарифм</b> (числитель = производная знаменателя, a‑ля f′/f): <span style="color:var(--ok)">∫ d(t²+2)/(t²+2) = ln(t²+2)</span>.</div>
+    <div class="step"><b>Второй кусок → арктангенс</b> (a² = 2, то есть a = √2): <span style="color:var(--gold)">3·<span class="frac"><span class="num">1</span><span class="den">√2</span></span>arctg<span class="frac"><span class="num">t</span><span class="den">√2</span></span> = <span class="frac"><span class="num">3</span><span class="den">√2</span></span>arctg<span class="frac"><span class="num">t</span><span class="den">√2</span></span></span>.</div>
+    <div class="ans"><b>Ответ:</b> возвращаем t = x−1: &nbsp; ln(x² − 2x + 3) + <span class="frac"><span class="num">3</span><span class="den">√2</span></span>arctg<span class="frac"><span class="num">x−1</span><span class="den">√2</span></span> + C.</div>
+    <div class="chk"><b>Проверка:</b> продифференцируем. (ln(x²−2x+3))′ = (2x−2)/(x²−2x+3). А <span class="frac"><span class="num">3</span><span class="den">√2</span></span>arctg<span class="frac"><span class="num">x−1</span><span class="den">√2</span></span> даёт <span class="frac"><span class="num">3</span><span class="den">√2</span></span>·<span class="frac"><span class="num">1/√2</span><span class="den">1+(x−1)²/2</span></span> = <span class="frac"><span class="num">3</span><span class="den">(x−1)²+2</span></span> = <span class="frac"><span class="num">3</span><span class="den">x²−2x+3</span></span>. Сумма: <span class="frac"><span class="num">2x−2+3</span><span class="den">x²−2x+3</span></span> = <span class="frac"><span class="num">2x+1</span><span class="den">x²−2x+3</span></span> ✓.</div>
   </div>
 </section>
 
-<section data-group="3 · Рациональные дроби" data-new="1" data-t="Интегрирование рациональных дробей" data-desc="Правильная/неправильная дробь, деление уголком, разложение на простейшие (метод неопр. коэффициентов) — полные разборы.">
+<section data-group="3 · Рациональные дроби" data-t="Интегрирование рациональных дробей" data-desc="Правильная/неправильная дробь, деление уголком, разложение на простейшие (метод неопр. коэффициентов) — полные разборы.">
   <h2>Интегрирование рациональной дроби P(x)/Q(x)</h2>
   <div class="df"><span class="tag">Правильная и неправильная</span>
     <p>Дробь P(x)/Q(x) <b>правильная</b>, если степень числителя <b>меньше</b> степени знаменателя; иначе <b>неправильная</b>.</p>
@@ -271,6 +283,134 @@
     <div class="step"><b>Шаг 4. Интеграл распадается:</b> <span class="frac"><span class="num">1</span><span class="den">3</span></span>∫<span class="frac"><span class="num">dx</span><span class="den">x−1</span></span> − <span class="frac"><span class="num">1</span><span class="den">3</span></span>∫<span class="frac"><span class="num">x + 2</span><span class="den">x²+x+1</span></span>dx.</div>
     <div class="step"><b>Первый:</b> = <span class="frac"><span class="num">1</span><span class="den">3</span></span>ln|x−1|. <b>Второй</b> (тип III, через полный квадрат x²+x+1 = (x+½)²+¾): = <span class="frac"><span class="num">1</span><span class="den">2</span></span>ln(x²+x+1) + √3·arctg<span class="frac"><span class="num">2x+1</span><span class="den">√3</span></span>.</div>
     <div class="ans"><b>Ответ:</b> <span class="frac"><span class="num">1</span><span class="den">3</span></span>ln|x−1| − <span class="frac"><span class="num">1</span><span class="den">6</span></span>ln(x²+x+1) − <span class="frac"><span class="num">√3</span><span class="den">3</span></span>arctg<span class="frac"><span class="num">2x+1</span><span class="den">√3</span></span> + C.</div>
+  </div>
+</section>
+
+<section data-group="3 · Рациональные дроби" data-new="1" data-t="Основная теорема алгебры и разложение" data-desc="Сколько корней у многочлена и какие они; теорема о разложении правильной дроби на простейшие; выделение целой части у неправильной дроби.">
+  <h2>Почему разложение всегда возможно</h2>
+  <div class="df"><span class="tag">Основная теорема алгебры</span>
+    <p>Всякий многочлен степени n имеет <b>ровно n корней</b> (с учётом кратности). Эти корни бывают четырёх видов:</p>
+    <ol>
+      <li><b>Вещественные простые</b> — дают множитель (x − a);</li>
+      <li><b>Вещественные кратные</b> — дают (x − a)<sup>k</sup>;</li>
+      <li><b>Пары комплексно-сопряжённых простых</b> — дают неразложимый квадрат x² + px + q (p²−4q &lt; 0);</li>
+      <li><b>Кратные пары сопряжённых</b> — дают (x² + px + q)<sup>k</sup>.</li>
+    </ol>
+    <p>Поэтому <b>любой</b> знаменатель раскладывается на линейные и квадратичные множители — а значит дробь всегда разложима на четыре типа простейших.</p>
+  </div>
+  <div class="df"><span class="tag">Теорема о разложении (метод неопределённых коэффициентов)</span>
+    <p>Правильную дробь P(x)/Q(x), где знаменатель разложен как Q = (x−a)<sup>α</sup>·…·(x²+px+q)<sup>γ</sup>·…, можно единственным образом представить суммой простейших. <b>Правило:</b> каждому множителю — своя «лесенка» слагаемых по возрастанию степени:</p>
+    <div class="formula" style="font-size:14px"><span class="frac"><span class="num">P(x)</span><span class="den">(x−a)<sup>α</sup>…(x²+px+q)<sup>γ</sup></span></span> = <span class="frac"><span class="num">A₁</span><span class="den">x−a</span></span> + … + <span class="frac"><span class="num">A<sub>α</sub></span><span class="den">(x−a)<sup>α</sup></span></span> + … + <span class="frac"><span class="num">M₁x+N₁</span><span class="den">x²+px+q</span></span> + … + <span class="frac"><span class="num">M<sub>γ</sub>x+N<sub>γ</sub></span><span class="den">(x²+px+q)<sup>γ</sup></span></span></div>
+    <p>Коэффициенты A₁, …, N<sub>γ</sub> находят <b>методом неопределённых коэффициентов</b> (приравнивая коэффициенты при одинаковых степенях x) или <b>методом частных значений</b> (подставляя удобные x — обычно корни знаменателя).</p>
+  </div>
+  <div class="ex"><span class="tag">Неправильная дробь: ∫ <span class="frac"><span class="num">x³ + x² + 3x + 4</span><span class="den">x² + x − 6</span></span> dx</span>
+    <div class="step"><b>Шаг 1. Степень числителя (3) ≥ степени знаменателя (2)</b> ⟹ дробь неправильная. Делим «уголком»:</div>
+    <div class="step">x³ + x² + 3x + 4 = (x² + x − 6)·<b>x</b> + (9x + 4). &nbsp; То есть целая часть = x, остаток = 9x + 4.</div>
+    <div class="formula" style="font-size:15px"><span class="frac"><span class="num">x³ + x² + 3x + 4</span><span class="den">x² + x − 6</span></span> = x + <span class="frac"><span class="num">9x + 4</span><span class="den">x² + x − 6</span></span></div>
+    <div class="step"><b>Шаг 2. Раскладываем знаменатель:</b> x² + x − 6 = (x + 3)(x − 2). Разложение правильной части:</div>
+    <div class="formula" style="font-size:15px"><span class="frac"><span class="num">9x + 4</span><span class="den">(x+3)(x−2)</span></span> = <span class="frac"><span class="num">A</span><span class="den">x+3</span></span> + <span class="frac"><span class="num">B</span><span class="den">x−2</span></span>, &nbsp; 9x + 4 = A(x−2) + B(x+3).</div>
+    <div class="step"><b>Шаг 3. Метод частных значений.</b> x = −3: 9(−3)+4 = −23 = A(−5) ⟹ A = <span class="frac"><span class="num">23</span><span class="den">5</span></span>. &nbsp; x = 2: 18+4 = 22 = B·5 ⟹ B = <span class="frac"><span class="num">22</span><span class="den">5</span></span>.</div>
+    <div class="step"><b>Проверка коэффициентов (метод неопр. коэф.):</b> 9x+4 = (A+B)x + (−2A+3B). При x¹: A+B = 23/5+22/5 = 45/5 = 9 ✓. При x⁰: −2A+3B = −46/5+66/5 = 20/5 = 4 ✓.</div>
+    <div class="step"><b>Шаг 4. Интегрируем:</b> ∫x dx + <span class="frac"><span class="num">23</span><span class="den">5</span></span>∫<span class="frac"><span class="num">dx</span><span class="den">x+3</span></span> + <span class="frac"><span class="num">22</span><span class="den">5</span></span>∫<span class="frac"><span class="num">dx</span><span class="den">x−2</span></span>.</div>
+    <div class="ans"><b>Ответ:</b> <span class="frac"><span class="num">x²</span><span class="den">2</span></span> + <span class="frac"><span class="num">23</span><span class="den">5</span></span>ln|x+3| + <span class="frac"><span class="num">22</span><span class="den">5</span></span>ln|x−2| + C.</div>
+    <div class="chk"><b>Проверка:</b> (x²/2)′ = x; производные логарифмов собираются обратно в (9x+4)/(x²+x−6); итого x + (9x+4)/(x²+x−6) — исходная дробь ✓.</div>
+  </div>
+</section>
+
+<section data-group="3 · Рациональные дроби" data-new="1" data-t="Дробь IV типа и рекуррентная формула" data-desc="Квадрат в знаменателе: (Ax+B)/(x²+px+q)ⁿ. Выделяем ту же «производную + константу», но для константной части нужна рекуррентная формула понижения степени.">
+  <h2>IV тип: ∫ <span class="frac"><span class="num">Ax + B</span><span class="den">(x² + px + q)<sup>n</sup></span></span> dx</h2>
+  <div class="intu"><span class="tag">Идея — та же, что в III типе</span>
+    <p>Снова разбиваем числитель на <b>производную знаменателя</b> (её кусок берётся как степенная функция — легко) и <b>чистую константу</b>. Но теперь константа стоит над (t²+a²)<sup>n</sup>, и просто arctg уже не выходит — степень <b>понижают рекуррентной формулой</b>.</p>
+  </div>
+  <div class="df"><span class="tag">Рекуррентная формула (понижение степени)</span>
+    <div class="formula" style="font-size:14px">I<sub>n</sub> = ∫<span class="frac"><span class="num">dt</span><span class="den">(t²+a²)<sup>n</sup></span></span> = <span class="frac"><span class="num">t</span><span class="den">2a²(n−1)(t²+a²)<sup>n−1</sup></span></span> + <span class="frac"><span class="num">2n−3</span><span class="den">2a²(n−1)</span></span>·I<sub>n−1</sub></div>
+    <p>Применяем её, пока не доберёмся до I₁ = <span class="frac"><span class="num">1</span><span class="den">a</span></span>arctg<span class="frac"><span class="num">t</span><span class="den">a</span></span>. Для степени n формулу надо применить <b>n−1 раз</b>.</p>
+  </div>
+  <div class="ex"><span class="tag">Разбор: ∫ <span class="frac"><span class="num">3x + 5</span><span class="den">(x² − 4x + 7)²</span></span> dx</span>
+    <div class="step"><b>Шаг 1. Полный квадрат:</b> x² − 4x + 7 = (x−2)² + 3. Замена t = x−2, x = t+2, dt = dx. Числитель 3x+5 = 3(t+2)+5 = 3t + 11.</div>
+    <div class="formula" style="font-size:15px">∫<span class="frac"><span class="num">3t + 11</span><span class="den">(t²+3)²</span></span>dt = <span style="color:var(--ok)">3∫<span class="frac"><span class="num">t dt</span><span class="den">(t²+3)²</span></span></span> + <span style="color:var(--gold)">11∫<span class="frac"><span class="num">dt</span><span class="den">(t²+3)²</span></span></span></div>
+    <div class="step"><b>Шаг 2. Первый кусок — степенной</b> (числитель = ½·производная знаменателя): <span style="color:var(--ok)">3·½∫d(t²+3)/(t²+3)² = <span class="frac"><span class="num">3</span><span class="den">2</span></span>·<span class="frac"><span class="num">(t²+3)<sup>−1</sup></span><span class="den">−1</span></span> = −<span class="frac"><span class="num">3</span><span class="den">2(t²+3)</span></span></span>.</div>
+    <div class="step"><b>Шаг 3. Второй кусок — рекуррентная формула</b> с a² = 3, n = 2: <span style="color:var(--gold)">∫<span class="frac"><span class="num">dt</span><span class="den">(t²+3)²</span></span> = <span class="frac"><span class="num">t</span><span class="den">6(t²+3)</span></span> + <span class="frac"><span class="num">1</span><span class="den">6</span></span>·<span class="frac"><span class="num">1</span><span class="den">√3</span></span>arctg<span class="frac"><span class="num">t</span><span class="den">√3</span></span></span>. Умножаем на 11.</div>
+    <div class="step"><b>Шаг 4. Собираем</b> «степенные» слагаемые: −<span class="frac"><span class="num">3</span><span class="den">2(t²+3)</span></span> + <span class="frac"><span class="num">11t</span><span class="den">6(t²+3)</span></span> = <span class="frac"><span class="num">−9 + 11t</span><span class="den">6(t²+3)</span></span>. Возвращаем t = x−2 (11t−9 = 11x−31):</div>
+    <div class="ans"><b>Ответ:</b> <span class="frac"><span class="num">11x − 31</span><span class="den">6(x² − 4x + 7)</span></span> + <span class="frac"><span class="num">11</span><span class="den">6√3</span></span>arctg<span class="frac"><span class="num">x − 2</span><span class="den">√3</span></span> + C.</div>
+    <div class="chk"><b>Проверка:</b> дифференцированием (символьно) производная равна (3x+5)/(x²−4x+7)² — сходится ✓.</div>
+  </div>
+  <div class="note"><b>Вывод по рациональным дробям.</b> Весь зоопарк сводится к четырём кирпичикам: I и II типы дают ln и степень, III даёт <b>ln + arctg</b>, IV — то же, но через рекуррентную формулу. Больше в ответах рациональной дроби ничего появиться не может.</div>
+</section>
+
+<section data-group="4 · Тригонометрические интегралы" data-new="1" data-t="Универсальная подстановка t = tg(x/2)" data-desc="«Волшебная» замена, превращающая любой интеграл от sin x, cos x в рациональную дробь. Формулы для sin, cos, dx и разбор.">
+  <h2>Универсальная тригонометрическая подстановка</h2>
+  <div class="df"><span class="tag">Замена t = tg(x/2)</span>
+    <p>Для интеграла ∫R(sin x, cos x)dx (R — рациональная функция) замена t = tg<span class="frac"><span class="num">x</span><span class="den">2</span></span> превращает всё в рациональную дробь от t:</p>
+    <div class="formula" style="font-size:15px">sin x = <span class="frac"><span class="num">2t</span><span class="den">1+t²</span></span>, &nbsp; cos x = <span class="frac"><span class="num">1−t²</span><span class="den">1+t²</span></span>, &nbsp; dx = <span class="frac"><span class="num">2 dt</span><span class="den">1+t²</span></span>.</div>
+  </div>
+  <div class="intu"><span class="tag">Плюс и минус</span>
+    <p>Работает <b>всегда</b> — за это и «универсальная». Но часто даёт громоздкую дробь, поэтому её берут, когда более простые приёмы (ниже) не подходят.</p>
+  </div>
+  <div class="ex"><span class="tag">Разбор: ∫ <span class="frac"><span class="num">dx</span><span class="den">4cos x + 3sin x + 5</span></span></span>
+    <div class="step"><b>Шаг 1. Подставляем</b> формулы. Знаменатель: 4·<span class="frac"><span class="num">1−t²</span><span class="den">1+t²</span></span> + 3·<span class="frac"><span class="num">2t</span><span class="den">1+t²</span></span> + 5 = <span class="frac"><span class="num">4−4t²+6t+5+5t²</span><span class="den">1+t²</span></span> = <span class="frac"><span class="num">t²+6t+9</span><span class="den">1+t²</span></span>.</div>
+    <div class="step"><b>Шаг 2.</b> Множитель (1+t²) из dx сокращается со знаменателем: ∫<span class="frac"><span class="num">2dt/(1+t²)</span><span class="den">(t²+6t+9)/(1+t²)</span></span> = 2∫<span class="frac"><span class="num">dt</span><span class="den">t²+6t+9</span></span>.</div>
+    <div class="step"><b>Шаг 3.</b> t²+6t+9 = (t+3)² — полный квадрат! 2∫<span class="frac"><span class="num">dt</span><span class="den">(t+3)²</span></span> = 2·<span class="frac"><span class="num">(t+3)<sup>−1</sup></span><span class="den">−1</span></span> = −<span class="frac"><span class="num">2</span><span class="den">t+3</span></span>.</div>
+    <div class="ans"><b>Ответ:</b> возвращаем t = tg(x/2): &nbsp; −<span class="frac"><span class="num">2</span><span class="den">tg(x/2) + 3</span></span> + C.</div>
+    <div class="chk"><b>Проверка:</b> числовым дифференцированием в точке x = 0.7 производная совпала с 1/(4cos x+3sin x+5) ✓.</div>
+  </div>
+</section>
+
+<section data-group="4 · Тригонометрические интегралы" data-new="1" data-t="Подстановка t = tg x (чётные степени)" data-desc="Когда R зависит только от sin²x, cos²x, удобнее замена t = tg x: вдвое короче, чем универсальная. Разбор ∫dx/(1−5sin²x).">
+  <h2>Замена t = tg x</h2>
+  <div class="df"><span class="tag">Когда применять</span>
+    <p>Если подынтегральная функция <b>чётна</b> по sin x и cos x (входят только sin²x, cos²x, tg x), берут t = tg x. Ключевые формулы: <span class="frac"><span class="num">dx</span><span class="den">cos²x</span></span> = d(tg x), и <span class="frac"><span class="num">1</span><span class="den">cos²x</span></span> = 1 + tg²x.</p>
+  </div>
+  <div class="ex"><span class="tag">Разбор: ∫ <span class="frac"><span class="num">dx</span><span class="den">1 − 5sin²x</span></span></span>
+    <div class="step"><b>Шаг 1.</b> Делим числитель и знаменатель на cos²x: <span class="frac"><span class="num">dx/cos²x</span><span class="den">1/cos²x − 5·tg²x</span></span> = <span class="frac"><span class="num">d(tg x)</span><span class="den">(1+tg²x) − 5tg²x</span></span> = <span class="frac"><span class="num">d(tg x)</span><span class="den">1 − 4tg²x</span></span>.</div>
+    <div class="step"><b>Шаг 2. Замена</b> t = tg x: ∫<span class="frac"><span class="num">dt</span><span class="den">1 − 4t²</span></span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>∫<span class="frac"><span class="num">d(2t)</span><span class="den">1 − (2t)²</span></span>.</div>
+    <div class="step"><b>Шаг 3.</b> Табличный интеграл ∫<span class="frac"><span class="num">du</span><span class="den">1−u²</span></span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>ln<span style="font-size:18px">|</span><span class="frac"><span class="num">1+u</span><span class="den">1−u</span></span><span style="font-size:18px">|</span>. При u = 2t: = <span class="frac"><span class="num">1</span><span class="den">4</span></span>ln<span style="font-size:18px">|</span><span class="frac"><span class="num">1+2t</span><span class="den">1−2t</span></span><span style="font-size:18px">|</span> = −<span class="frac"><span class="num">1</span><span class="den">4</span></span>ln<span style="font-size:18px">|</span><span class="frac"><span class="num">2t−1</span><span class="den">2t+1</span></span><span style="font-size:18px">|</span>.</div>
+    <div class="ans"><b>Ответ:</b> −<span class="frac"><span class="num">1</span><span class="den">4</span></span>ln<span style="font-size:18px">|</span><span class="frac"><span class="num">2tg x − 1</span><span class="den">2tg x + 1</span></span><span style="font-size:18px">|</span> + C.</div>
+    <div class="chk"><b>Проверка:</b> числовым дифференцированием в x = 0.3 совпало с 1/(1−5sin²x) ✓.</div>
+  </div>
+</section>
+
+<section data-group="4 · Тригонометрические интегралы" data-new="1" data-t="Внесение sin x / cos x под дифференциал" data-desc="Если степень синуса (или косинуса) нечётная, один множитель уходит под d(cos x) (или d(sin x)) — интеграл становится степенным.">
+  <h2>Внесение sin x или cos x под знак дифференциала</h2>
+  <div class="intu"><span class="tag">Правило нечётной степени</span>
+    <p>Если у sin x <b>нечётная</b> степень — отщепляем один sin x: он вместе с dx даёт −d(cos x), а оставшиеся чётные синусы переводим через sin²x = 1 − cos²x. Остаётся интеграл от степеней cos x. С косинусом — симметрично (t = sin x).</p>
+  </div>
+  <div class="ex"><span class="tag">Разбор: ∫ <span class="frac"><span class="num">sin³x</span><span class="den">⁴√cos x</span></span> dx</span>
+    <div class="step"><b>Шаг 1. Замена</b> t = cos x ⟹ dt = −sin x dx. И sin²x = 1 − cos²x = 1 − t². Отщепляем sin x dx = −dt:</div>
+    <div class="step">∫<span class="frac"><span class="num">sin²x · sin x dx</span><span class="den">t<sup>1/4</sup></span></span> = ∫<span class="frac"><span class="num">(1−t²)(−dt)</span><span class="den">t<sup>1/4</sup></span></span> = −∫(1−t²)·t<sup>−1/4</sup> dt.</div>
+    <div class="step"><b>Шаг 2. Раскрываем</b> на две степенные: = −∫t<sup>−1/4</sup>dt + ∫t<sup>7/4</sup>dt = −<span class="frac"><span class="num">t<sup>3/4</sup></span><span class="den">3/4</span></span> + <span class="frac"><span class="num">t<sup>11/4</sup></span><span class="den">11/4</span></span>.</div>
+    <div class="ans"><b>Ответ:</b> возвращаем t = cos x: &nbsp; <span class="frac"><span class="num">4</span><span class="den">11</span></span>(cos x)<sup>11/4</sup> − <span class="frac"><span class="num">4</span><span class="den">3</span></span>(cos x)<sup>3/4</sup> + C.</div>
+    <div class="chk"><b>Проверка:</b> числовым дифференцированием в x = 0.5 совпало с sin³x·(cos x)<sup>−1/4</sup> ✓.</div>
+  </div>
+</section>
+
+<section data-group="4 · Тригонометрические интегралы" data-new="1" data-t="Понижение степени: ∫sinᵐx cosⁿx" data-desc="Чётные степени — через формулы половинного угла (sin²=(1−cos2x)/2, cos²=(1+cos2x)/2). Разбор ∫sin²x cos⁴x dx.">
+  <h2>Понижение степени через двойной угол</h2>
+  <div class="df"><span class="tag">Рабочие формулы</span>
+    <p>sin²x = <span class="frac"><span class="num">1 − cos 2x</span><span class="den">2</span></span>, &nbsp; cos²x = <span class="frac"><span class="num">1 + cos 2x</span><span class="den">2</span></span>, &nbsp; sin x·cos x = <span class="frac"><span class="num">1</span><span class="den">2</span></span>sin 2x. Применяем, пока степени не станут первыми.</p>
+  </div>
+  <div class="ex"><span class="tag">Разбор: ∫ sin²x cos⁴x dx</span>
+    <div class="step"><b>Шаг 1.</b> Группируем sin²x cos²x = <span class="frac"><span class="num">1</span><span class="den">4</span></span>sin²2x, остаётся один cos²x: ∫sin²x cos⁴x dx = <span class="frac"><span class="num">1</span><span class="den">4</span></span>∫sin²2x·cos²x dx.</div>
+    <div class="step"><b>Шаг 2.</b> cos²x = (1+cos2x)/2: = <span class="frac"><span class="num">1</span><span class="den">8</span></span>∫sin²2x dx + <span class="frac"><span class="num">1</span><span class="den">8</span></span>∫sin²2x·cos2x dx.</div>
+    <div class="step"><b>Шаг 3. Первый:</b> sin²2x = (1−cos4x)/2 ⟹ <span class="frac"><span class="num">1</span><span class="den">16</span></span>∫(1−cos4x)dx = <span class="frac"><span class="num">x</span><span class="den">16</span></span> − <span class="frac"><span class="num">sin 4x</span><span class="den">64</span></span>.</div>
+    <div class="step"><b>Шаг 4. Второй</b> (вносим под дифференциал, d(sin2x) = 2cos2x dx): <span class="frac"><span class="num">1</span><span class="den">8</span></span>·<span class="frac"><span class="num">1</span><span class="den">2</span></span>∫sin²2x·d(sin2x) = <span class="frac"><span class="num">1</span><span class="den">16</span></span>·<span class="frac"><span class="num">sin³2x</span><span class="den">3</span></span> = <span class="frac"><span class="num">sin³2x</span><span class="den">48</span></span>.</div>
+    <div class="ans"><b>Ответ:</b> <span class="frac"><span class="num">x</span><span class="den">16</span></span> − <span class="frac"><span class="num">sin 4x</span><span class="den">64</span></span> + <span class="frac"><span class="num">sin³2x</span><span class="den">48</span></span> + C.</div>
+    <div class="chk"><b>Проверка:</b> символьным дифференцированием (sympy) производная тождественно равна sin²x cos⁴x ✓. &nbsp;<b>Важно:</b> перед sin³2x стоит знак <b>плюс</b> (второй интеграл положителен).</div>
+  </div>
+  <div class="note"><b>Отрицательная чётная сумма степеней.</b> Если m + n — чётное отрицательное число (например ∫dx/(sin²x cos²x)), удобнее сразу идти через t = tg x.</div>
+</section>
+
+<section data-group="4 · Тригонометрические интегралы" data-new="1" data-t="Степени тангенса" data-desc="Когда сумма степеней sin и cos даёт −2k (целое чётное), выносим dx/cos²x = d(tg x) и приходим к интегралу от степеней tg x.">
+  <h2>Интегрирование степеней тангенса</h2>
+  <div class="intu"><span class="tag">Приём</span>
+    <p>Записываем функцию как степень tg x, умноженную на <span class="frac"><span class="num">dx</span><span class="den">cos²x</span></span> = d(tg x). Лишние множители <span class="frac"><span class="num">1</span><span class="den">cos²x</span></span> превращаем в (1+tg²x). Дальше — обычные степени t = tg x.</p>
+  </div>
+  <div class="ex"><span class="tag">Разбор: ∫ sin<sup>1/3</sup>x · cos<sup>−13/3</sup>x dx</span>
+    <div class="step"><b>Шаг 1. Сумма степеней</b> <span class="frac"><span class="num">1</span><span class="den">3</span></span> − <span class="frac"><span class="num">13</span><span class="den">3</span></span> = −<span class="frac"><span class="num">12</span><span class="den">3</span></span> = −4 — чётное отрицательное ⟹ идём через тангенс. Переписываем: <span class="frac"><span class="num">sin<sup>1/3</sup>x</span><span class="den">cos<sup>1/3</sup>x</span></span>·<span class="frac"><span class="num">dx</span><span class="den">cos⁴x</span></span> = tg<sup>1/3</sup>x·<span class="frac"><span class="num">dx</span><span class="den">cos⁴x</span></span>.</div>
+    <div class="step"><b>Шаг 2.</b> <span class="frac"><span class="num">dx</span><span class="den">cos⁴x</span></span> = <span class="frac"><span class="num">1</span><span class="den">cos²x</span></span>·<span class="frac"><span class="num">dx</span><span class="den">cos²x</span></span> = (1 + tg²x)·d(tg x). Значит интеграл = ∫tg<sup>1/3</sup>x·(1 + tg²x)·d(tg x).</div>
+    <div class="step"><b>Шаг 3. Замена</b> t = tg x: ∫t<sup>1/3</sup>(1+t²)dt = ∫t<sup>1/3</sup>dt + ∫t<sup>7/3</sup>dt = <span class="frac"><span class="num">t<sup>4/3</sup></span><span class="den">4/3</span></span> + <span class="frac"><span class="num">t<sup>10/3</sup></span><span class="den">10/3</span></span>.</div>
+    <div class="ans"><b>Ответ:</b> <span class="frac"><span class="num">3</span><span class="den">4</span></span>tg<sup>4/3</sup>x + <span class="frac"><span class="num">3</span><span class="den">10</span></span>tg<sup>10/3</sup>x + C.</div>
+    <div class="chk"><b>Проверка:</b> числовым дифференцированием в x = 0.5 совпало с sin<sup>1/3</sup>x·cos<sup>−13/3</sup>x ✓.</div>
   </div>
 </section>
 

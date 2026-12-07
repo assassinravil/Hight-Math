@@ -50,6 +50,14 @@
   .note{background:rgba(91,141,239,.10);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px;color:#cdd7ee}
   .leg{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0;font-size:13.5px;color:#cdd7ee}
   .formula{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;text-align:center;font-size:17px;overflow-x:auto;line-height:1.9}
+  .mat{display:inline-flex;align-items:center;position:relative;padding:4px 12px;margin:0 3px;vertical-align:middle;color:var(--ink)}
+  .mat::before,.mat::after{content:"";position:absolute;top:0;bottom:0;width:9px;border:2px solid var(--blue2)}
+  .mat::before{left:0;border-right:none;border-radius:9px 0 0 9px}
+  .mat::after{right:0;border-left:none;border-radius:0 9px 9px 0}
+  .grid{display:grid;gap:3px 16px;text-align:center;font-size:15px}
+  .det{display:inline-flex;align-items:center;position:relative;padding:4px 11px;margin:0 3px;vertical-align:middle;color:var(--ink)}
+  .det::before,.det::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--gold)}
+  .det::before{left:2px}.det::after{right:2px}
   .step{margin:10px 0;padding:4px 0 4px 12px;border-left:2px solid var(--line);font-size:15px;overflow-x:auto}
   ul,ol{margin:8px 0 8px 4px;padding-left:22px}li{margin:5px 0}
   sub,sup{font-size:.72em}
@@ -90,7 +98,7 @@
     <p id="secDesc"></p>
   </div>
 
-<section data-group="1 · Координаты векторов" data-new="1" data-t="Система координат и разложение вектора" data-desc="Декартова и прямоугольная СК; базис i, j, k; разложение вектора a = x·i + y·j + z·k.">
+<section data-group="1 · Координаты векторов" data-t="Система координат и разложение вектора" data-desc="Декартова и прямоугольная СК; базис i, j, k; разложение вектора a = x·i + y·j + z·k.">
   <h2>Система координат и разложение вектора</h2>
   <div class="df"><span class="tag">Декартова (аффинная) система координат</span>
     <p>Это <b>точка O (начало)</b> + <b>базис</b> (e₁, e₂, e₃) — три некомпланарных вектора. В ней задаётся положение любой точки/вектора.</p>
@@ -108,7 +116,7 @@
   </div>
 </section>
 
-<section data-group="1 · Координаты векторов" data-new="1" data-t="Координаты вектора AB. Модуль. Направляющие косинусы" data-desc="AB = r₂−r₁; длина |a|=√(x²+y²+z²); cos α, cos β, cos γ и их свойство.">
+<section data-group="1 · Координаты векторов" data-t="Координаты вектора AB. Модуль. Направляющие косинусы" data-desc="AB = r₂−r₁; длина |a|=√(x²+y²+z²); cos α, cos β, cos γ и их свойство.">
   <h2>Вектор по двум точкам, длина, направление</h2>
   <div class="df"><span class="tag">Координаты вектора AB</span>
     <p>Если A(x₁, y₁, z₁) и B(x₂, y₂, z₂), то вектор из A в B — это «конец минус начало»:</p>
@@ -136,7 +144,7 @@
   </div>
 </section>
 
-<section data-group="1 · Координаты векторов" data-new="1" data-t="Расстояние и деление отрезка" data-desc="Расстояние между точками = длина AB; координаты точки, делящей отрезок в отношении λ.">
+<section data-group="1 · Координаты векторов" data-t="Расстояние и деление отрезка" data-desc="Расстояние между точками = длина AB; координаты точки, делящей отрезок в отношении λ.">
   <h2>Расстояние между точками и деление отрезка</h2>
   <div class="df"><span class="tag">Расстояние между A и B</span>
     <p>Это просто длина вектора AB:</p>
@@ -156,7 +164,7 @@
   </div>
 </section>
 
-<section data-group="2 · Скалярное произведение" data-new="1" data-t="Скалярное произведение: определение и свойства" data-desc="a·b = |a||b|cosφ; геометрия (проекция); свойства; критерий перпендикулярности.">
+<section data-group="2 · Скалярное произведение" data-t="Скалярное произведение: определение и свойства" data-desc="a·b = |a||b|cosφ; геометрия (проекция); свойства; критерий перпендикулярности.">
   <h2>Скалярное произведение векторов</h2>
   <div class="df"><span class="tag">Определение</span>
     <p>Скалярное произведение двух векторов — это <b>число</b>, равное произведению их длин на косинус угла между ними:</p>
@@ -193,7 +201,7 @@
   </div>
 </section>
 
-<section data-group="2 · Скалярное произведение" data-new="1" data-t="Скалярное в координатах и приложения" data-desc="a·b = x₁x₂+y₁y₂+z₁z₂; угол между векторами, проекция, работа силы — с примерами.">
+<section data-group="2 · Скалярное произведение" data-t="Скалярное в координатах и приложения" data-desc="a·b = x₁x₂+y₁y₂+z₁z₂; угол между векторами, проекция, работа силы — с примерами.">
   <h2>Скалярное произведение в координатах</h2>
   <div class="df"><span class="tag">Формула в координатах (ПДСК)</span>
     <p>Если a = {x₁; y₁; z₁}, b = {x₂; y₂; z₂}, то</p>
@@ -230,17 +238,111 @@
   </div>
 </section>
 
-<section data-group="2 · Скалярное произведение" data-new="1" data-t="Векторное произведение (введение)" data-desc="Ориентация тройки векторов (правая/левая); что такое векторное произведение — обзор перед следующей лекцией.">
-  <h2>Векторное произведение — введение</h2>
-  <div class="intu"><span class="tag">Два вида умножения векторов</span>
-    <p>В векторной алгебре два способа «умножить» векторы: <b>скалярное</b> (результат — число, разобрали выше) и <b>векторное</b> (результат — новый <b>вектор</b>). Сначала нужно понять ориентацию тройки векторов.</p>
+<section data-group="3 · Векторное произведение" data-new="1" data-t="Скаляр или вектор? В чём разница смысла" data-desc="Главная развилка: скалярное произведение даёт ЧИСЛО (через cos, про «вдоль»), векторное — ВЕКТОР (через sin, про «площадь и перпендикуляр»). Таблица-сравнение.">
+  <h2>Два умножения векторов: в чём их суть</h2>
+  <div class="intu"><span class="tag">Короткая версия</span>
+    <p>«Умножить» два вектора можно двумя совершенно разными способами, и путать их нельзя — у них даже результат разного сорта:</p>
+    <p>• <b>Скалярное</b> a·b — отвечает на вопрос «<b>насколько векторы сонаправлены</b>». Результат — <b>число</b>. В основе — <b>cos</b> φ.<br>
+    • <b>Векторное</b> a×b — отвечает на вопрос «<b>какую площадь они заметают и куда смотрит перпендикуляр</b>». Результат — <b>вектор</b>. В основе — <b>sin</b> φ.</p>
   </div>
-  <div class="df"><span class="tag">Ориентация тройки (a, b, c)</span>
-    <p>Тройка некомпланарных векторов <b>правая</b> (положительно ориентированная), если, глядя с конца третьего вектора c, кратчайший поворот от a к b виден <b>против</b> часовой стрелки. Если <b>по</b> часовой — тройка <b>левая</b> (отрицательная).</p>
+  <table>
+    <tr><th>Признак</th><th>Скалярное a·b</th><th>Векторное a×b</th></tr>
+    <tr><td>Результат</td><td><b>число</b> (скаляр)</td><td><b>вектор</b></td></tr>
+    <tr><td>Формула модуля</td><td>|a||b|·<b>cos</b> φ</td><td>|a||b|·<b>sin</b> φ</td></tr>
+    <tr><td>Геом. смысл</td><td>проекция одного на другой × длину; «работа вдоль»</td><td>площадь параллелограмма на a, b</td></tr>
+    <tr><td>= 0, когда</td><td>векторы <b>⊥</b> (cos 90° = 0)</td><td>векторы <b>коллинеарны</b> (sin 0° = 0)</td></tr>
+    <tr><td>Максимум, когда</td><td>векторы сонаправлены (φ = 0)</td><td>векторы ⊥ (φ = 90°)</td></tr>
+    <tr><td>Переместительность</td><td>a·b = b·a (симметрично)</td><td>a×b = −b×a (антисимметрично)</td></tr>
+    <tr><td>В координатах</td><td>x₁x₂ + y₁y₂ + z₁z₂</td><td>определитель с i, j, k (ниже)</td></tr>
+    <tr><td>Типичная задача</td><td>угол, проекция, работа силы</td><td>площадь, нормаль к плоскости, момент</td></tr>
+  </table>
+  <div class="note"><b>Как запомнить:</b> ска<b>л</b>ярное — про «в<b>д</b>оль» (cos, число), <b>в</b>екторное — про «<b>в</b>верх из плоскости» (sin, вектор). Если векторы параллельны, площади нет ⟹ a×b = 0; если перпендикулярны, «вдоль» ничего нет ⟹ a·b = 0.</div>
+</section>
+
+<section data-group="3 · Векторное произведение" data-new="1" data-t="Векторное произведение: определение и площадь" data-desc="a×b = вектор c: |c|=|a||b|sinφ (= площадь параллелограмма), c⊥a и c⊥b, тройка (a,b,c) правая. Свойства.">
+  <h2>Векторное произведение a × b</h2>
+  <div class="df"><span class="tag">Определение (три условия)</span>
+    <p>Векторным произведением векторов a и b (пишут a×b или [a; b]) называется <b>вектор</b> c, удовлетворяющий трём условиям:</p>
+    <ol>
+      <li><b>Длина:</b> |c| = |a|·|b|·sin φ, где φ — угол между a и b;</li>
+      <li><b>Направление:</b> c ⊥ a и c ⊥ b (перпендикулярен плоскости векторов);</li>
+      <li><b>Ориентация:</b> тройка (a, b, c) — <b>правая</b> (по правилу правой руки).</li>
+    </ol>
   </div>
-  <div class="note">Правило правой руки: большой палец — c, а поворот остальных пальцев от a к b. Стандартный базис (i, j, k) — правая тройка. Это понадобится для определения векторного произведения на следующей лекции (его направление задаётся именно ориентацией).</div>
-  <div class="warnbox"><span class="tag">Что дальше</span>
-    <p>Полное определение векторного произведения (a × b: длина = |a||b|sin φ = площадь параллелограмма, направление ⊥ обоим по правилу правой руки), его свойства и координатная формула — добавим, когда будет следующая лекция.</p>
+  <div class="fig">
+    <svg viewBox="0 0 300 205" width="100%" style="max-width:360px" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="205" fill="#0b1020"/><polygon points="70,165 200,165 248,95 118,95" fill="#5b8def22" stroke="#5b8def" stroke-width="1.5"/><text x="154" y="150" fill="#cdd7ee" font-size="15" font-style="italic">S</text><line x1="70" y1="165" x2="200" y2="165" stroke="#39d98a" stroke-width="2.5"/><polygon points="200,165 192,169 192,161" fill="#39d98a"/><line x1="70" y1="165" x2="118" y2="95" stroke="#ffc24b" stroke-width="2.5"/><polygon points="118,95 116,104 110,100" fill="#ffc24b"/><line x1="70" y1="165" x2="104" y2="45" stroke="#ff7ab6" stroke-width="2.5"/><polygon points="104,45 105,54 98,52" fill="#ff7ab6"/><text x="188" y="185" fill="#39d98a" font-size="14">a</text><text x="101" y="97" fill="#ffc24b" font-size="14">b</text><text x="110" y="49" fill="#ff7ab6" font-size="14">c = a×b</text><text x="110" y="66" fill="#9aa6c4" font-size="11">⊥ плоскости</text></svg>
+    <div class="cap">Длина a×b численно равна площади S параллелограмма на a и b; сам вектор смотрит перпендикулярно плоскости.</div>
+  </div>
+  <div class="df"><span class="tag">Геометрический смысл</span>
+    <p>Из условия 1 следует: <b>|a×b| = площадь параллелограмма</b>, построенного на a и b как на сторонах. Значит площадь <b>треугольника</b> на этих векторах = ½|a×b|.</p>
+  </div>
+  <div class="df"><span class="tag">Свойства</span>
+    <ol>
+      <li>a×b = <b>0</b>, если хотя бы один из векторов нулевой <b>или</b> они коллинеарны (sin φ = 0);</li>
+      <li><b>Антиперестановочность:</b> a×b = −b×a (перестановка меняет знак!);</li>
+      <li>(λa)×b = a×(λb) = λ(a×b);</li>
+      <li><b>Распределительность:</b> a×(b + c) = a×b + a×c.</li>
+    </ol>
+  </div>
+  <div class="warnbox"><span class="tag">Осторожно</span>
+    <p>Векторное произведение <b>не коммутативно</b> и <b>не ассоциативно</b>: a×b ≠ b×a (отличаются знаком), и (a×b)×c ≠ a×(b×c) в общем случае. Это не ошибка — так устроен «вектор-результат».</p>
+  </div>
+</section>
+
+<section data-group="3 · Векторное произведение" data-new="1" data-t="Векторное в координатах (определитель i j k)" data-desc="a×b как определитель с ортами i, j, k в первой строке. Разбор: площадь параллелограмма и треугольника.">
+  <h2>Координатная форма: определитель с i, j, k</h2>
+  <div class="df"><span class="tag">Формула</span>
+    <p>Для орт i×j = k, j×k = i, k×i = j (а i×i = j×j = k×k = 0). Отсюда для a = {x₁, y₁, z₁}, b = {x₂, y₂, z₂}:</p>
+    <div class="formula" style="font-size:15px">a × b = <span class="det"><span class="grid" style="grid-template-columns:repeat(3,auto)"><span>i</span><span>j</span><span>k</span><span>x₁</span><span>y₁</span><span>z₁</span><span>x₂</span><span>y₂</span><span>z₂</span></span></span></div>
+    <p>Раскрывая по первой строке: a×b = <span class="det"><span class="grid" style="grid-template-columns:repeat(2,auto)"><span>y₁</span><span>z₁</span><span>y₂</span><span>z₂</span></span></span>i − <span class="det"><span class="grid" style="grid-template-columns:repeat(2,auto)"><span>x₁</span><span>z₁</span><span>x₂</span><span>z₂</span></span></span>j + <span class="det"><span class="grid" style="grid-template-columns:repeat(2,auto)"><span>x₁</span><span>y₁</span><span>x₂</span><span>y₂</span></span></span>k.</p>
+  </div>
+  <div class="ex"><span class="tag">Разбор: площадь треугольника на a = {2, 3, 1}, b = {1, −1, 2}</span>
+    <div class="step"><b>Шаг 1. Считаем a×b</b> по определителю:</div>
+    <div class="step">i‑компонента: <span class="det"><span class="grid" style="grid-template-columns:repeat(2,auto)"><span>3</span><span>1</span><span>−1</span><span>2</span></span></span> = 3·2 − 1·(−1) = 7. &nbsp; j: −(2·2 − 1·1) = −3. &nbsp; k: 2·(−1) − 3·1 = −5.</div>
+    <div class="step"><b>Шаг 2.</b> a×b = {7, −3, −5}.</div>
+    <div class="step"><b>Шаг 3. Длина:</b> |a×b| = √(7² + 3² + 5²) = √(49+9+25) = √83.</div>
+    <div class="ans"><b>Ответ:</b> площадь параллелограмма = √83 ≈ 9.11; площадь <b>треугольника</b> = ½√83 ≈ 4.56.</div>
+    <div class="chk"><b>Проверка:</b> a×b ⊥ a? (7,−3,−5)·(2,3,1) = 14 − 9 − 5 = 0 ✓. ⊥ b? (7,−3,−5)·(1,−1,2) = 7 + 3 − 10 = 0 ✓. Перпендикулярность обоим подтверждает расчёт.</div>
+  </div>
+</section>
+
+<section data-group="4 · Смешанное произведение" data-new="1" data-t="Смешанное произведение: объём и компланарность" data-desc="(a,b,c) = (a×b)·c — число. Модуль = объём параллелепипеда; знак = ориентация; равно 0 ⟺ векторы компланарны.">
+  <h2>Смешанное произведение трёх векторов</h2>
+  <div class="df"><span class="tag">Определение</span>
+    <p>Сначала умножаем a и b <b>векторно</b>, затем результат <b>скалярно</b> на c. Получается <b>число</b>: (a, b, c) = (a×b)·c.</p>
+  </div>
+  <div class="df"><span class="tag">Геометрический смысл (теорема)</span>
+    <p>Смешанное произведение по модулю равно <b>объёму параллелепипеда</b>, построенного на a, b, c:</p>
+    <ul>
+      <li>знак <b>+</b>, если тройка (a, b, c) правая;</li>
+      <li>знак <b>−</b>, если тройка левая;</li>
+      <li>равно <b>0</b> ⟺ векторы <b>компланарны</b> (лежат в одной плоскости).</li>
+    </ul>
+    <p><b>Почему объём:</b> (a×b)·c = |a×b|·пр<sub>d</sub>c, где d = a×b. Но |a×b| = S основания, а проекция c на нормаль d — это высота h. Значит произведение = S·h = <b>объём</b>. Объём тетраэдра на тех же векторах = ⅙|(a,b,c)|.</p>
+  </div>
+  <div class="df"><span class="tag">Свойства</span>
+    <ol>
+      <li><b>Критерий компланарности:</b> (a, b, c) = 0 ⟺ a, b, c компланарны;</li>
+      <li><b>Циклическая перестановка не меняет</b> значение: (a,b,c) = (b,c,a) = (c,a,b);</li>
+      <li><b>Перестановка двух меняет знак:</b> (a,b,c) = −(b,a,c);</li>
+      <li>знаки «векторного» и «скалярного» можно менять местами: (a×b)·c = a·(b×c).</li>
+    </ol>
+  </div>
+  <div class="df"><span class="tag">Координатная форма</span>
+    <p>В ортонормированном базисе смешанное произведение — это <b>определитель 3×3</b> из координат:</p>
+    <div class="formula" style="font-size:15px">(a, b, c) = <span class="det"><span class="grid" style="grid-template-columns:repeat(3,auto)"><span>x₁</span><span>y₁</span><span>z₁</span><span>x₂</span><span>y₂</span><span>z₂</span><span>x₃</span><span>y₃</span><span>z₃</span></span></span></div>
+  </div>
+  <div class="ex"><span class="tag">Разбор: объём на a = {2,3,1}, b = {1,−1,2}, c = {0,2,1}</span>
+    <div class="step"><b>Шаг 1. Составляем определитель</b> и раскрываем по первой строке:</div>
+    <div class="step">(a,b,c) = 2·<span class="det"><span class="grid" style="grid-template-columns:repeat(2,auto)"><span>−1</span><span>2</span><span>2</span><span>1</span></span></span> − 3·<span class="det"><span class="grid" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>0</span><span>1</span></span></span> + 1·<span class="det"><span class="grid" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>−1</span><span>0</span><span>2</span></span></span>.</div>
+    <div class="step"><b>Шаг 2.</b> = 2·(−1−4) − 3·(1−0) + 1·(2−0) = 2·(−5) − 3·1 + 2 = −10 − 3 + 2 = −11.</div>
+    <div class="ans"><b>Ответ:</b> объём параллелепипеда = |−11| = 11. Знак «−» ⟹ тройка (a, b, c) <b>левая</b>. Объём тетраэдра = ⅙·11 ≈ 1.83.</div>
+    <div class="chk"><b>Проверка:</b> через a·(b×c). b×c = {−1·1−2·2, 2·0−1·1, 1·2−(−1)·0} = {−5, −1, 2}. Тогда a·(b×c) = 2·(−5)+3·(−1)+1·2 = −10−3+2 = −11 ✓ — совпало.</div>
+  </div>
+  <div class="ex"><span class="tag">Проверка компланарности: a = {1,1,0}, b = {0,1,1}, c = {1,2,1}</span>
+    <div class="step"><b>Замечаем:</b> c = a + b, то есть c лежит в плоскости a и b. Ожидаем (a,b,c) = 0.</div>
+    <div class="step">(a,b,c) = <span class="det"><span class="grid" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span><span>2</span><span>1</span></span></span> = 1·(1−2) − 1·(0−1) + 0 = −1 + 1 = 0.</div>
+    <div class="ans"><b>Вывод:</b> (a,b,c) = 0 ⟹ векторы компланарны ✓ (как и ожидали, ведь c = a + b).</div>
   </div>
 </section>
 
