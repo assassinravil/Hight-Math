@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аналитическая геометрия — конспект</title>
+<style>
+  :root{
+    --bg:#0f1424;--panel:#161d33;--panel2:#1d2742;--ink:#e7ecf7;--muted:#9aa6c4;
+    --blue:#5b8def;--blue2:#7aa5ff;--acc:#a06bff;--gold:#ffc24b;--line:#2a3350;--ok:#39d98a;--warn:#ff8d6b;--pink:#ff7ab6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.6}
+  .app{display:flex;min-height:100vh}
+  aside{width:300px;flex:none;background:var(--panel);border-right:1px solid var(--line);height:100vh;position:sticky;top:0;overflow:auto}
+  .brand{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+  .brand a{color:var(--blue2);text-decoration:none;font-size:12.5px;font-weight:600}
+  .brand h1{margin:8px 0 0;font-size:17px}
+  .brand p{margin:3px 0 0;color:var(--muted);font-size:11.5px}
+  nav{padding:8px 8px 30px}
+  .grp{margin:6px 0}
+  .grp>button{width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:#fff;font-size:13px;font-weight:700;padding:9px 11px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .grp>button:hover{border-color:var(--blue)}
+  .grp>button .arw{color:var(--muted);font-size:11px;transition:.15s}
+  .grp.open>button .arw{transform:rotate(90deg)}
+  .grp .items{display:none;margin:4px 0 8px 6px;padding-left:8px;border-left:1px solid var(--line)}
+  .grp.open .items{display:block}
+  .items a{display:block;color:var(--ink);text-decoration:none;font-size:12.5px;padding:6px 9px;border-radius:7px;cursor:pointer;border:1px solid transparent}
+  .items a:hover{background:var(--panel2)}
+  .items a.active{background:linear-gradient(92deg,#25335c,#20294a);border-color:var(--blue);color:#fff}
+  main{flex:1;min-width:0;max-width:900px;margin:0 auto;padding:26px 34px 90px}
+  .lead{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:20px}
+  .lead h2{margin:0 0 4px;font-size:22px}
+  .lead p{margin:0;color:var(--muted);font-size:14px}
+  section{display:none}section.show{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{font-size:21px;margin:6px 0 10px}
+  h3{color:var(--blue2);font-size:18px;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  p{margin:8px 0}
+  .df{background:var(--panel);border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .df .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--acc);padding:2px 9px;border-radius:20px;margin-bottom:6px}
+  .intu{background:rgba(255,194,75,.10);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .intu .tag{display:inline-block;font-size:11px;font-weight:700;color:#1a1a1a;background:var(--gold);padding:2px 9px;border-radius:20px;margin-bottom:6px}
+  .ex{background:rgba(57,217,138,.08);border-left:3px solid var(--ok);border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0}
+  .ex .tag{display:inline-block;font-size:11px;font-weight:700;color:#04140c;background:var(--ok);padding:2px 9px;border-radius:20px;margin-bottom:8px}
+  .chk{background:rgba(57,217,138,.10);border:1px solid rgba(57,217,138,.4);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px;color:#bff0d6}.chk b{color:var(--ok)}
+  .ans{background:rgba(255,194,75,.12);border:1px solid rgba(255,194,75,.5);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px;color:#ffe6ad}.ans b{color:var(--gold)}
+  .warnbox{background:rgba(255,141,107,.10);border-left:3px solid var(--warn);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .warnbox .tag{display:inline-block;font-size:11px;font-weight:700;color:#1a1a1a;background:var(--warn);padding:2px 9px;border-radius:20px;margin-bottom:6px}
+  .note{background:rgba(91,141,239,.10);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px;color:#cdd7ee}
+  .leg{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0;font-size:13.5px;color:#cdd7ee}
+  .formula{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;text-align:center;font-size:17px;overflow-x:auto;line-height:1.9}
+  .grid{display:grid;gap:3px 16px;text-align:center;font-size:15px}
+  .step{margin:10px 0;padding:4px 0 4px 12px;border-left:2px solid var(--line);font-size:15px;overflow-x:auto}
+  ul,ol{margin:8px 0 8px 4px;padding-left:22px}li{margin:5px 0}
+  sub,sup{font-size:.72em}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+  th{background:var(--panel2);color:#fff;text-align:left;padding:7px 10px;border:1px solid var(--line)}
+  td{border:1px solid var(--line);padding:6px 10px}
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .22em;line-height:1.12;font-size:.95em}
+  .frac>span{display:block;padding:0 .45em}.frac>.num{padding-bottom:.06em}.frac>.den{border-top:1.6px solid currentColor;padding-top:.08em}
+  .fig{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 10px 4px;margin:16px 0}
+  .fig .cap{font-size:13px;color:var(--muted);text-align:center;padding:2px 10px 8px}
+  .menu-btn{display:none;position:fixed;top:12px;left:12px;z-index:30;background:var(--panel2);border:1px solid var(--line);color:#fff;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+  .backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20}
+  @media(max-width:860px){
+    .menu-btn{display:block}.backdrop.show{display:block}
+    aside{position:fixed;left:0;top:0;height:100vh;transform:translateX(-100%);transition:transform .25s ease;z-index:25;box-shadow:4px 0 20px rgba(0,0,0,.55)}
+    aside.open{transform:translateX(0)}main{padding:60px 16px 70px;max-width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<button class="menu-btn" id="menuBtn">☰ Разделы</button>
+<div class="backdrop" id="backdrop"></div>
+<aside>
+  <div class="brand">
+    <a href="index.html">← Портал</a>
+    <h1>Аналитическая геометрия</h1>
+    <p>Линии и поверхности · прямая на плоскости · расстояние · угол</p>
+  </div>
+  <nav id="nav"></nav>
+</aside>
+<main>
+  <div class="lead">
+    <h2 id="secTitle"></h2>
+    <p id="secDesc"></p>
+  </div>
+
+<section data-group="1 · Линии и поверхности" data-new="1" data-t="Поверхность и сфера" data-desc="Уравнение поверхности F(x,y,z)=0; вывод уравнения сферы как геометрического места точек, равноудалённых от центра.">
+  <h2>Поверхности в пространстве. Сфера</h2>
+  <div class="df"><span class="tag">Уравнение поверхности</span>
+    <p>Равенство <b>F(x, y, z) = 0</b> называют уравнением поверхности S, если координаты <b>всех</b> точек S ему удовлетворяют, а точки, <b>не лежащие</b> на S, — не удовлетворяют.</p>
+  </div>
+  <div class="df"><span class="tag">Сфера — определение</span>
+    <p>Сфера — <b>геометрическое место точек пространства</b>, равноудалённых (на расстояние R) от одной точки — <b>центра</b> (x₀, y₀, z₀). То есть |OM| = R для любой точки M сферы.</p>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 320 250" width="100%" style="max-width:400px" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="250" fill="#0b1020"/><line x1="70.0" y1="175.0" x2="70.0" y2="40.0" stroke="#46567f" stroke-width="1.5"/><polygon points="70.0,40.0 73.7,48.2 66.3,48.2" fill="#46567f"/><line x1="70.0" y1="175.0" x2="250.0" y2="175.0" stroke="#46567f" stroke-width="1.5"/><polygon points="250.0,175.0 241.8,178.7 241.8,171.3" fill="#46567f"/><line x1="70.0" y1="175.0" x2="35.0" y2="210.0" stroke="#46567f" stroke-width="1.5"/><polygon points="35.0,210.0 38.2,201.6 43.4,206.8" fill="#46567f"/><text x="60" y="36" fill="#9aa6c4" font-size="11">z</text><text x="252" y="179" fill="#9aa6c4" font-size="11">y</text><text x="28" y="216" fill="#9aa6c4" font-size="11">x</text><circle cx="175" cy="130" r="85" fill="#5b8def22" stroke="#5b8def" stroke-width="2"/><ellipse cx="175" cy="130" rx="85" ry="26" fill="none" stroke="#9aa6c4" stroke-width="1.2" stroke-dasharray="4,3"/><circle cx="175" cy="130" r="3.5" fill="#ffc24b"/><line x1="175" y1="130" x2="244.6" y2="178.8" stroke="#ff7ab6" stroke-width="2.4"/><circle cx="244.6" cy="178.8" r="3" fill="#ff7ab6"/><text x="181" y="146" fill="#ffc24b" font-size="12">(x₀,y₀,z₀)</text><text x="205.8" y="148.4" fill="#ff7ab6" font-size="13">R</text><text x="248.6" y="174.8" fill="#ff7ab6" font-size="12">M(x,y,z)</text><text x="30" y="240" fill="#cdd7ee" font-size="11.5">(x−x₀)²+(y−y₀)²+(z−z₀)² = R²</text></svg>
+    <div class="cap">Сфера: все точки M на одном расстоянии R от центра. Розовый отрезок — радиус R; любое его положение упирается в поверхность.</div>
+  </div>
+  <div class="df"><span class="tag">Вывод уравнения сферы</span>
+    <div class="step">Условие |OM| = R. Длина вектора от центра до M: √((x−x₀)² + (y−y₀)² + (z−z₀)²) = R.</div>
+    <div class="step">Возводим в квадрат (убираем корень):</div>
+    <div class="formula" style="font-size:16px">(x − x₀)² + (y − y₀)² + (z − z₀)² = R²</div>
+    <p>На плоскости то же рассуждение даёт <b>окружность</b>: (x − x₀)² + (y − y₀)² = R² (с центром в начале — просто x² + y² = R²).</p>
+  </div>
+  <div class="warnbox"><span class="tag">Осторожно</span>
+    <p>Не всякое F(x,y,z) = 0 задаёт поверхность: например x² + y² + z² = −1 не имеет решений (пустое множество), а x² + y² + z² = 0 — одна точка. Уравнение — поверхность только если ему отвечает именно поверхность.</p>
+  </div>
+</section>
+
+<section data-group="1 · Линии и поверхности" data-new="1" data-t="Линия: пересечение поверхностей и параметрика" data-desc="Линия L = S₁∩S₂ (система двух уравнений); параметрическое задание x=f(t), y=g(t), z=h(t); линия на плоскости f(x,y)=0.">
+  <h2>Линии в пространстве и на плоскости</h2>
+  <div class="df"><span class="tag">Линия как пересечение двух поверхностей</span>
+    <p>Линию L понимают как геометрическое место точек, принадлежащих <b>двум разным поверхностям</b> S₁ и S₂ одновременно. То есть L = S₁ ∩ S₂ задаётся <b>системой</b>:</p>
+    <div class="formula" style="font-size:15px">L: &nbsp; <span style="display:inline-block;border-left:2px solid var(--muted);padding-left:10px;text-align:left">F₁(x, y, z) = 0<br>F₂(x, y, z) = 0</span></div>
+  </div>
+  <div class="df"><span class="tag">Параметрическое задание линии</span>
+    <p>Точка M(x,y,z) бежит по линии, а её координаты зависят от одного параметра t:</p>
+    <div class="formula" style="font-size:15px">x = f(t), &nbsp; y = g(t), &nbsp; z = h(t), &nbsp; t ∈ [α, β]</div>
+    <p>Если t — время, это траектория движущейся точки; но t можно считать и просто параметром.</p>
+  </div>
+  <div class="df"><span class="tag">Линия на плоскости</span>
+    <p>Если L лежит в плоскости Oxy, её задаёт одно уравнение <b>f(x, y) = 0</b> — ему удовлетворяют все точки линии.</p>
+  </div>
+  <div class="ex"><span class="tag">Пример: окружность на плоскости</span>
+    <p>Окружность радиуса R с центром в начале: <b>x² + y² = R²</b>. Параметрически та же окружность: x = R cos t, y = R sin t, t ∈ [0, 2π].</p>
+  </div>
+  <div class="df"><span class="tag">Степень алгебраической линии/поверхности</span>
+    <p>Алгебраическая линия/поверхность задаётся многочленом: A₁x<sup>k₁</sup>y<sup>l₁</sup>z<sup>m₁</sup> + … = 0. Её <b>степень</b> — наибольшая из сумм показателей (k+l+m) среди слагаемых. Прямая и плоскость — первой степени; окружность, сфера, эллипс — второй.</p>
+  </div>
+</section>
+
+<section data-group="2 · Прямая на плоскости" data-new="1" data-t="Направляющий вектор. Каноническое уравнение" data-desc="Прямая через точку M₀ вдоль направляющего вектора q={m,ℓ}; каноническое (x−x₀)/m=(y−y₀)/ℓ и параметрическое уравнения.">
+  <h2>Прямая через точку вдоль направляющего вектора</h2>
+  <div class="df"><span class="tag">Направляющий вектор</span>
+    <p><b>Направляющий вектор</b> прямой — любой ненулевой вектор q = {m, ℓ}, <b>параллельный</b> прямой. Он задаёт её «наклон».</p>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 360 240" width="100%" style="max-width:400px" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="240" fill="#0b1020"/><line x1="18" y1="200" x2="352" y2="200" stroke="#46567f" stroke-width="1.5"/><line x1="50" y1="232" x2="50" y2="12" stroke="#46567f" stroke-width="1.5"/><text x="346" y="215" fill="#9aa6c4" font-size="11">x</text><text x="36" y="20" fill="#9aa6c4" font-size="11">y</text><line x1="56.8" y1="206.8" x2="260.8" y2="70.8" stroke="#46567f" stroke-width="2"/><circle cx="118" cy="166" r="4" fill="#ff7ab6"/><line x1="118.0" y1="166.0" x2="179.2" y2="125.2" stroke="#ffc24b" stroke-width="2.6"/><polygon points="179.2,125.2 174.4,132.8 170.3,126.7" fill="#ffc24b"/><text x="108" y="184" fill="#ff7ab6" font-size="12">M₀(x₀,y₀)</text><text x="181.2" y="125.2" fill="#ffc24b" font-size="13">q={m,ℓ}</text><text x="230.8" y="64.8" fill="#9aa6c4" font-size="12">ℓ</text><text x="30" y="234" fill="#cdd7ee" font-size="11.5">(x−x₀)/m = (y−y₀)/ℓ  — каноническое</text></svg>
+    <div class="cap">Прямая проходит через M₀ и идёт вдоль q = {m, ℓ}. Любая точка прямой = M₀ плюс сколько-то «шагов» вектора q.</div>
+  </div>
+  <div class="df"><span class="tag">Параметрическое и каноническое уравнения</span>
+    <p>Точка прямой: радиус-вектор M₀ плюс t·q. По координатам:</p>
+    <div class="formula" style="font-size:15px">x = x₀ + m·t, &nbsp; y = y₀ + ℓ·t &nbsp; (параметрическое)</div>
+    <p>Выразив t из обоих равенств и приравняв, получаем <b>каноническое</b>:</p>
+    <div class="formula" style="font-size:16px"><span class="frac"><span class="num">x − x₀</span><span class="den">m</span></span> = <span class="frac"><span class="num">y − y₀</span><span class="den">ℓ</span></span></div>
+  </div>
+  <div class="ex"><span class="tag">Пример</span>
+    <p>Прямая через M₀(1, 2) с направляющим q = {3, −1}: каноническое <span class="frac"><span class="num">x − 1</span><span class="den">3</span></span> = <span class="frac"><span class="num">y − 2</span><span class="den">−1</span></span>; параметрическое x = 1 + 3t, y = 2 − t.</p>
+  </div>
+</section>
+
+<section data-group="2 · Прямая на плоскости" data-new="1" data-t="Нормаль. Общее уравнение Ax+By+C=0" data-desc="Нормальный (ортогональный) вектор n={A,B}; уравнение по точке и нормали A(x−x₀)+B(y−y₀)=0; общее уравнение прямой и теорема о нём.">
+  <h2>Нормаль и общее уравнение прямой</h2>
+  <div class="df"><span class="tag">Нормальный вектор</span>
+    <p><b>Нормальный (ортогональный) вектор</b> прямой — ненулевой вектор n = {A, B}, <b>перпендикулярный</b> прямой.</p>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 360 240" width="100%" style="max-width:400px" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="240" fill="#0b1020"/><line x1="18" y1="200" x2="352" y2="200" stroke="#46567f" stroke-width="1.5"/><line x1="50" y1="232" x2="50" y2="12" stroke="#46567f" stroke-width="1.5"/><text x="346" y="215" fill="#9aa6c4" font-size="11">x</text><text x="36" y="20" fill="#9aa6c4" font-size="11">y</text><line x1="56.8" y1="206.8" x2="260.8" y2="70.8" stroke="#46567f" stroke-width="2"/><circle cx="118" cy="166" r="4" fill="#ff7ab6"/><line x1="118.0" y1="166.0" x2="165.6" y2="237.4" stroke="#5b8def" stroke-width="2.6"/><polygon points="165.6,237.4 158.0,232.6 164.1,228.5" fill="#5b8def"/><rect x="118" y="160" width="10" height="10" fill="none" stroke="#9aa6c4" stroke-width="1" transform="rotate(34 123 165)"/><text x="108" y="160" fill="#ff7ab6" font-size="12">M₀</text><text x="166" y="233" fill="#5b8def" font-size="13">n={A,B}</text><text x="230.8" y="64.8" fill="#9aa6c4" font-size="12">ℓ</text><text x="30" y="234" fill="#cdd7ee" font-size="11.5">A(x−x₀)+B(y−y₀)=0  — по точке и нормали</text></svg>
+    <div class="cap">Нормаль n перпендикулярна прямой. Для любой точки M на прямой вектор M₀M лежит вдоль прямой, значит M₀M ⊥ n ⟹ их скалярное произведение = 0.</div>
+  </div>
+  <div class="df"><span class="tag">Уравнение по точке и нормали</span>
+    <p>Если M(x,y) на прямой, то M₀M = {x−x₀, y−y₀} ⊥ n = {A,B}. Скалярное произведение равно нулю:</p>
+    <div class="formula" style="font-size:16px">A(x − x₀) + B(y − y₀) = 0</div>
+    <p>Раскрыв скобки и обозначив C = −(Ax₀ + By₀), получаем <b>общее уравнение</b>:</p>
+    <div class="formula" style="font-size:17px">A·x + B·y + C = 0</div>
+  </div>
+  <div class="df"><span class="tag">Теорема</span>
+    <p>В ПДСК <b>любая</b> прямая задаётся уравнением Ax + By + C = 0 (с A² + B² ≠ 0); и наоборот — <b>любое</b> такое уравнение задаёт прямую. Коэффициенты A, B — это ровно координаты нормали n = {A, B}.</p>
+  </div>
+  <div class="ex"><span class="tag">Разбор (задача 1.148): прямая через M₀(−1, 2) с нормалью n = {2, 2}</span>
+    <div class="step"><b>Шаг 1. По точке и нормали:</b> 2(x − (−1)) + 2(y − 2) = 0 ⟹ 2(x + 1) + 2(y − 2) = 0.</div>
+    <div class="step"><b>Шаг 2. Раскрываем:</b> 2x + 2 + 2y − 4 = 0 ⟹ 2x + 2y − 2 = 0 ⟹ делим на 2: <b>x + y − 1 = 0</b>.</div>
+    <div class="step"><b>Шаг 3. С угловым коэффициентом:</b> y = −x + 1 (наклон k = −1).</div>
+    <div class="ans"><b>Ответ:</b> x + y − 1 = 0, или y = −x + 1.</div>
+    <div class="chk"><b>Проверка:</b> точка M₀(−1, 2): (−1) + 2 − 1 = 0 ✓ — лежит на прямой.</div>
+  </div>
+</section>
+
+<section data-group="2 · Прямая на плоскости" data-new="1" data-t="Нормальное уравнение прямой" data-desc="x·cosα + y·cosβ − p = 0, где p — расстояние от начала координат до прямой, а cosα, cosβ — направляющие косинусы единичной нормали.">
+  <h2>Нормальное уравнение прямой</h2>
+  <div class="df"><span class="tag">Что это</span>
+    <p>Особая форма, где нормаль взята <b>единичной</b> (n₀ = {cos α, cos β}, |n₀| = 1), а свободный член — это расстояние p от начала O до прямой:</p>
+    <div class="formula" style="font-size:16px">x·cos α + y·cos β − p = 0</div>
+    <p>Здесь α — угол нормали с осью Ox, β = 90° − α (с осью Oy), p ≥ 0.</p>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 340 230" width="100%" style="max-width:400px" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="230" fill="#0b1020"/><line x1="18" y1="190" x2="332" y2="190" stroke="#46567f" stroke-width="1.5"/><line x1="55" y1="222" x2="55" y2="12" stroke="#46567f" stroke-width="1.5"/><text x="326" y="205" fill="#9aa6c4" font-size="11">x</text><text x="41" y="20" fill="#9aa6c4" font-size="11">y</text><line x1="203.5" y1="184.1" x2="50.3" y2="55.5" stroke="#46567f" stroke-width="2.2"/><line x1="55.0" y1="190.0" x2="119.3" y2="113.4" stroke="#5b8def" stroke-width="2.6"/><polygon points="119.3,113.4 116.8,122.0 111.2,117.3" fill="#5b8def"/><circle cx="119.3" cy="113.4" r="3" fill="#ff7ab6"/><rect x="117.3" y="111.4" width="9" height="9" fill="none" stroke="#9aa6c4" stroke-width="1" transform="rotate(-50 119.3 113.4)"/><text x="71.1" y="151.7" fill="#5b8def" font-size="13">p</text><path d="M 89 190 A 34 34 0 0 0 76.9 164.0" fill="none" stroke="#ff7ab6" stroke-width="1.6"/><text x="91" y="180" fill="#ff7ab6" font-size="12">α</text><text x="125.3" y="109.4" fill="#9aa6c4" font-size="12">ℓ</text><text x="22" y="224" fill="#cdd7ee" font-size="11.5">x·cosα + y·cosβ − p = 0  (p — расст. от O)</text></svg>
+    <div class="cap">Из начала O опускаем перпендикуляр на прямую — его длина p, а направление задаёт единичная нормаль под углом α к оси Ox.</div>
+  </div>
+  <div class="df"><span class="tag">Как привести общее к нормальному</span>
+    <p>Общее Ax + By + C = 0 делят на ±√(A² + B²) (нормирующий множитель μ), знак берут так, чтобы перед p получился минус (p ≥ 0):</p>
+    <div class="formula" style="font-size:15px">μ = <span class="frac"><span class="num">1</span><span class="den">±√(A² + B²)</span></span>, &nbsp; тогда μA = cos α, μB = cos β, μC = −p.</div>
+  </div>
+  <div class="ex"><span class="tag">Пример (из задачи выше): x + y − 1 = 0</span>
+    <div class="step">√(A² + B²) = √(1² + 1²) = √2. Множитель μ = 1/√2.</div>
+    <div class="step">Нормальное: <span class="frac"><span class="num">x</span><span class="den">√2</span></span> + <span class="frac"><span class="num">y</span><span class="den">√2</span></span> − <span class="frac"><span class="num">1</span><span class="den">√2</span></span> = 0. Значит p = <span class="frac"><span class="num">1</span><span class="den">√2</span></span> = <span class="frac"><span class="num">√2</span><span class="den">2</span></span> — расстояние от начала до прямой.</div>
+  </div>
+</section>
+
+<section data-group="2 · Прямая на плоскости" data-new="1" data-t="Угловой коэффициент y = kx + b" data-desc="k = tg α — тангенс угла наклона к оси Ox; уравнение по точке и угловому коэффициенту y=y₀+k(x−x₀); через две точки; в отрезках.">
+  <h2>Угловой коэффициент и другие формы</h2>
+  <div class="df"><span class="tag">Уравнение с угловым коэффициентом</span>
+    <p>Из Ax + By + C = 0 (при B ≠ 0) выражаем y: y = −<span class="frac"><span class="num">A</span><span class="den">B</span></span>x − <span class="frac"><span class="num">C</span><span class="den">B</span></span>, то есть <b>y = kx + b</b>, где k = tg α — тангенс угла наклона прямой к оси Ox, b — отсекаемый на Oy отрезок.</p>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 340 220" width="100%" style="max-width:400px" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#0b1020"/><line x1="18" y1="175" x2="332" y2="175" stroke="#46567f" stroke-width="1.5"/><line x1="55" y1="212" x2="55" y2="12" stroke="#46567f" stroke-width="1.5"/><text x="326" y="190" fill="#9aa6c4" font-size="11">x</text><text x="41" y="20" fill="#9aa6c4" font-size="11">y</text><line x1="25" y1="194.5" x2="225" y2="64.6" stroke="#5b8def" stroke-width="2.4"/><path d="M 95 175 A 40 40 0 0 0 88.5 153.2" fill="none" stroke="#ff7ab6" stroke-width="1.8"/><text x="99" y="167" fill="#ff7ab6" font-size="13">α</text><line x1="145" y1="175" x2="145" y2="116.6" stroke="#ffc24b" stroke-width="2" stroke-dasharray="4,3"/><line x1="55" y1="175" x2="145" y2="175" stroke="#39d98a" stroke-width="2" stroke-dasharray="4,3"/><text x="95" y="190" fill="#39d98a" font-size="11">Δx</text><text x="149" y="135" fill="#ffc24b" font-size="11">Δy</text><text x="24" y="214" fill="#cdd7ee" font-size="11.5">k = tg α = Δy/Δx  (угловой коэффициент)</text></svg>
+    <div class="cap">k = tg α — «насколько круто» идёт прямая: отношение подъёма Δy к сдвигу Δx. k &gt; 0 — вверх, k &lt; 0 — вниз. Для вертикальной прямой k не существует.</div>
+  </div>
+  <div class="df"><span class="tag">По точке и угловому коэффициенту</span>
+    <p>Прямая через M₀(x₀, y₀) с наклоном k: &nbsp; <b>y = y₀ + k(x − x₀)</b>.</p>
+  </div>
+  <div class="df"><span class="tag">Через две точки</span>
+    <p>Через M₁(x₁,y₁) и M₂(x₂,y₂): наклон k = <span class="frac"><span class="num">y₂ − y₁</span><span class="den">x₂ − x₁</span></span>, а само уравнение:</p>
+    <div class="formula" style="font-size:16px"><span class="frac"><span class="num">x − x₁</span><span class="den">x₂ − x₁</span></span> = <span class="frac"><span class="num">y − y₁</span><span class="den">y₂ − y₁</span></span></div>
+  </div>
+  <div class="df"><span class="tag">Уравнение в отрезках</span>
+    <p>Если прямая отсекает на осях отрезки a (на Ox) и b (на Oy):</p>
+    <div class="formula" style="font-size:16px"><span class="frac"><span class="num">x</span><span class="den">a</span></span> + <span class="frac"><span class="num">y</span><span class="den">b</span></span> = 1</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 340 230" width="100%" style="max-width:400px" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="230" fill="#0b1020"/><line x1="18" y1="185" x2="332" y2="185" stroke="#46567f" stroke-width="1.5"/><line x1="55" y1="222" x2="55" y2="12" stroke="#46567f" stroke-width="1.5"/><text x="326" y="200" fill="#9aa6c4" font-size="11">x</text><text x="41" y="20" fill="#9aa6c4" font-size="11">y</text><line x1="205" y1="185" x2="55" y2="65" stroke="#46567f" stroke-width="2.2"/><circle cx="205" cy="185" r="4" fill="#ffc24b"/><circle cx="55" cy="65" r="4" fill="#39d98a"/><line x1="55" y1="185" x2="205" y2="185" stroke="#ffc24b" stroke-width="3" opacity="0.5"/><line x1="55" y1="185" x2="55" y2="65" stroke="#39d98a" stroke-width="3" opacity="0.5"/><text x="199" y="203" fill="#ffc24b" font-size="12">a=5</text><text x="21" y="69" fill="#39d98a" font-size="12">b=4</text><text x="133.0" y="107.0" fill="#9aa6c4" font-size="12">ℓ</text><text x="24" y="224" fill="#cdd7ee" font-size="11.5">x/a + y/b = 1  (a,b — отрезки на осях)</text></svg>
+    <div class="cap">a и b — точки, где прямая пересекает оси. Подставь (a, 0): a/a + 0 = 1 ✓; (0, b): 0 + b/b = 1 ✓.</div>
+  </div>
+</section>
+
+<section data-group="3 · Расстояние и угол" data-new="1" data-t="Расстояние от точки до прямой" data-desc="d = |Ax₀+By₀+C|/√(A²+B²) — длина перпендикуляра из точки M₀ на прямую. Вывод через проекцию на нормаль и разбор.">
+  <h2>Расстояние от точки до прямой</h2>
+  <div class="df"><span class="tag">Формула</span>
+    <p>Расстояние от точки M₀(x₀, y₀) до прямой ℓ: Ax + By + C = 0 — это длина <b>перпендикуляра</b> из M₀ на ℓ:</p>
+    <div class="formula" style="font-size:17px">d = <span class="frac"><span class="num">|A·x₀ + B·y₀ + C|</span><span class="den">√(A² + B²)</span></span></div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 360 240" width="100%" style="max-width:400px" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="240" fill="#0b1020"/><line x1="18" y1="205" x2="352" y2="205" stroke="#46567f" stroke-width="1.5"/><line x1="50" y1="232" x2="50" y2="12" stroke="#46567f" stroke-width="1.5"/><text x="346" y="220" fill="#9aa6c4" font-size="11">x</text><text x="36" y="20" fill="#9aa6c4" font-size="11">y</text><line x1="67.0" y1="47.0" x2="254" y2="234" stroke="#46567f" stroke-width="2"/><circle cx="220" cy="64" r="4" fill="#ff7ab6"/><line x1="220" y1="64" x2="152.0" y2="132.0" stroke="#39d98a" stroke-width="3"/><circle cx="152.0" cy="132.0" r="3" fill="#39d98a"/><rect x="148" y="128" width="10" height="10" fill="none" stroke="#9aa6c4" stroke-width="1" transform="rotate(45 153 133)"/><text x="226" y="62" fill="#ff7ab6" font-size="12">M₀(x₀,y₀)</text><text x="190.0" y="98.0" fill="#39d98a" font-size="14" font-weight="bold">d</text><text x="90.8" y="86.8" fill="#9aa6c4" font-size="12">ℓ: Ax+By+C=0</text><text x="24" y="234" fill="#cdd7ee" font-size="11.5">d = |Ax₀+By₀+C| / √(A²+B²)</text></svg>
+    <div class="cap">d — длина перпендикуляра (зелёный) из точки M₀ на прямую. По сути это проекция вектора от любой точки прямой до M₀ на единичную нормаль.</div>
+  </div>
+  <div class="leg"><b>Откуда формула.</b> Берём на прямой любую точку M₁. Вектор M₁M₀ проецируем на нормаль n = {A, B}: d = |M₁M₀ · n| / |n| = |A(x₀−x₁) + B(y₀−y₁)| / √(A²+B²). Раскрыв и вспомнив, что Ax₁ + By₁ = −C (M₁ на прямой), получаем |Ax₀ + By₀ + C| / √(A²+B²).</div>
+  <div class="ex"><span class="tag">Пример: расстояние от M₀(5, 4) до прямой x + y − 1 = 0</span>
+    <div class="step"><b>Шаг 1.</b> A = 1, B = 1, C = −1. Числитель: |1·5 + 1·4 − 1| = |8| = 8.</div>
+    <div class="step"><b>Шаг 2.</b> Знаменатель: √(1² + 1²) = √2.</div>
+    <div class="ans"><b>Ответ:</b> d = <span class="frac"><span class="num">8</span><span class="den">√2</span></span> = 4√2 ≈ 5,66.</div>
+  </div>
+</section>
+
+<section data-group="3 · Расстояние и угол" data-new="1" data-t="Угол между прямыми. Параллельность и ⊥" data-desc="tgφ = (k₂−k₁)/(1+k₁k₂); условие параллельности k₁=k₂; условие перпендикулярности k₁k₂=−1.">
+  <h2>Угол между прямыми</h2>
+  <div class="df"><span class="tag">Формула угла через k</span>
+    <p>Угол φ, на который надо повернуть ℓ₁ до совмещения с ℓ₂ (φ = α₂ − α₁). Через угловые коэффициенты:</p>
+    <div class="formula" style="font-size:16px">tg φ = <span class="frac"><span class="num">k₂ − k₁</span><span class="den">1 + k₁·k₂</span></span></div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 360 230" width="100%" style="max-width:400px" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="230" fill="#0b1020"/><line x1="18" y1="170" x2="352" y2="170" stroke="#46567f" stroke-width="1.5"/><line x1="60" y1="222" x2="60" y2="12" stroke="#46567f" stroke-width="1.5"/><text x="346" y="185" fill="#9aa6c4" font-size="11">x</text><text x="46" y="20" fill="#9aa6c4" font-size="11">y</text><line x1="-15.2" y1="197.4" x2="201.0" y2="118.7" stroke="#ffc24b" stroke-width="2.3"/><line x1="32.6" y1="245.2" x2="111.3" y2="29.0" stroke="#5b8def" stroke-width="2.3"/><path d="M 103.2 154.3 A 46 46 0 0 0 75.7 126.8" fill="none" stroke="#ff7ab6" stroke-width="2"/><text x="98.5" y="135.5" fill="#ff7ab6" font-size="14">φ</text><text x="183.0" y="134.7" fill="#ffc24b" font-size="12">ℓ₁ (k₁)</text><text x="101.3" y="25.0" fill="#5b8def" font-size="12">ℓ₂ (k₂)</text><text x="24" y="224" fill="#cdd7ee" font-size="11.5">tg φ = (k₂−k₁)/(1+k₁k₂)</text></svg>
+    <div class="cap">φ — угол между прямыми. Формула — это раскрытие tg(α₂ − α₁) через tg α₁ = k₁ и tg α₂ = k₂.</div>
+  </div>
+  <div class="df"><span class="tag">Параллельность и перпендикулярность</span>
+    <ul>
+      <li><b>Параллельны</b> (ℓ₁ ∥ ℓ₂): одинаковый наклон ⟹ <b>k₁ = k₂</b> (φ = 0, tg φ = 0 ⟹ числитель k₂−k₁ = 0).</li>
+      <li><b>Перпендикулярны</b> (ℓ₁ ⊥ ℓ₂): φ = 90°, tg φ = ∞ ⟹ знаменатель 1 + k₁k₂ = 0 ⟹ <b>k₁·k₂ = −1</b>.</li>
+    </ul>
+    <p>В терминах общих уравнений: ∥ ⟺ A₁B₂ − A₂B₁ = 0 (нормали коллинеарны); ⊥ ⟺ A₁A₂ + B₁B₂ = 0 (нормали перпендикулярны).</p>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 360 180" width="100%" style="max-width:400px" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="180" fill="#0b1020"/><line x1="20" y1="120" x2="150" y2="40" stroke="#ffc24b" stroke-width="2.3"/><line x1="40" y1="140" x2="170" y2="60" stroke="#5b8def" stroke-width="2.3"/><text x="60" y="30" fill="#cdd7ee" font-size="12">∥ : k₁ = k₂</text><line x1="210" y1="140" x2="330" y2="60" stroke="#ffc24b" stroke-width="2.3"/><line x1="250" y1="40" x2="300" y2="150" stroke="#5b8def" stroke-width="2.3"/><rect x="262" y="92" width="11" height="11" fill="none" stroke="#9aa6c4" stroke-width="1" transform="rotate(35 267 97)"/><text x="238" y="30" fill="#cdd7ee" font-size="12">⊥ : k₁·k₂ = −1</text></svg>
+    <div class="cap">Слева — параллельные (один наклон, k₁ = k₂). Справа — перпендикулярные (прямой угол, k₁·k₂ = −1).</div>
+  </div>
+  <div class="ex"><span class="tag">Пример</span>
+    <p>ℓ₁: y = 2x + 1 (k₁ = 2), ℓ₂: y = −½x + 3 (k₂ = −½). Произведение k₁·k₂ = 2·(−½) = −1 ⟹ прямые <b>перпендикулярны</b> ✓.</p>
+  </div>
+</section>
+
+</main>
+</div>
+<script>
+const secs=[...document.querySelectorAll('section')];
+const nav=document.getElementById('nav');
+const titleEl=document.getElementById('secTitle');
+const descEl=document.getElementById('secDesc');
+const order=[], map={};
+secs.forEach((s,i)=>{const g=s.dataset.group||'Разное'; if(!map[g]){map[g]=[];order.push(g);} map[g].push(i);});
+const links=[];
+order.forEach(g=>{
+  const grp=document.createElement('div');grp.className='grp';grp.dataset.g=g;
+  const btn=document.createElement('button');btn.innerHTML='<span>'+g+'</span><span class="arw">▶</span>';
+  const items=document.createElement('div');items.className='items';
+  map[g].forEach(i=>{const a=document.createElement('a');a.textContent=secs[i].dataset.t;if(secs[i].dataset.new){const nb=document.createElement('span');nb.textContent=' NEW';nb.style.cssText='color:#39d98a;font-size:9px;font-weight:700;vertical-align:super';a.appendChild(nb);}a.onclick=()=>show(i);items.appendChild(a);links[i]=a;});
+  btn.onclick=()=>grp.classList.toggle('open');
+  grp.appendChild(btn);grp.appendChild(items);nav.appendChild(grp);
+});
+const groupEls=[...document.querySelectorAll('.grp')];
+function show(i){
+  secs.forEach((s,k)=>s.classList.toggle('show',k===i));
+  links.forEach((a,k)=>a&&a.classList.toggle('active',k===i));
+  const g=secs[i].dataset.group;
+  groupEls.forEach(el=>{ if(el.dataset.g===g) el.classList.add('open'); });
+  titleEl.textContent=secs[i].dataset.t;
+  descEl.textContent=secs[i].dataset.desc||'';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+if(groupEls[0]) groupEls[0].classList.add('open');
+show(0);
+(function(){var mb=document.getElementById('menuBtn'),bd=document.getElementById('backdrop'),as=document.querySelector('aside');function cl(){if(as)as.classList.remove('open');if(bd)bd.classList.remove('show');}if(mb)mb.onclick=function(){as.classList.add('open');bd.classList.add('show');};if(bd)bd.onclick=cl;document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',cl);});})();
+</script>
+</body>
+</html>
