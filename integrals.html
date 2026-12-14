@@ -527,6 +527,30 @@
   <div class="intu"><span class="tag">Как пользоваться</span>
     <p>Приводят подынтегральное к виду xᵐ(a+bxⁿ)ᵖ, выписывают m, n, p и проверяют три условия по очереди. Первое сработавшее задаёт замену — дальше получается интеграл от рациональной функции.</p>
   </div>
+  <div class="ex"><span class="tag">Случай 1 (p — целое): ∫ <span class="frac"><span class="num">dx</span><span class="den">√x·(1 + √x)</span></span></span>
+    <div class="step"><b>Шаг 1. Приводим к виду</b> xᵐ(a+bxⁿ)ᵖ: <span class="frac"><span class="num">1</span><span class="den">√x(1+√x)</span></span> = x<sup>−1/2</sup>(1 + x<sup>1/2</sup>)<sup>−1</sup>. Значит m = −½, n = ½, p = −1.</div>
+    <div class="step"><b>Шаг 2. Проверяем:</b> p = −1 — <b>целое</b> ⟹ случай 1. Берём t = <sup>k</sup>√x, где k — общий знаменатель m = −½ и n = ½, то есть k = 2. Значит <b>t = √x</b>, x = t², dx = 2t dt.</div>
+    <div class="step"><b>Шаг 3. Подставляем:</b> √x = t, 1+√x = 1+t: ∫<span class="frac"><span class="num">2t dt</span><span class="den">t(1 + t)</span></span> = 2∫<span class="frac"><span class="num">dt</span><span class="den">1 + t</span></span> = 2ln|1 + t|.</div>
+    <div class="ans"><b>Ответ:</b> 2ln(1 + √x) + C.</div>
+    <div class="chk"><b>Проверка:</b> символьным дифференцированием совпало с подынтегральной функцией ✓.</div>
+  </div>
+  <div class="ex"><span class="tag">Случай 2 ((m+1)/n — целое): ∫ x³√(1 + x²) dx</span>
+    <div class="step"><b>Шаг 1. Вид:</b> x³(1 + x²)<sup>1/2</sup> ⟹ m = 3, n = 2, p = ½.</div>
+    <div class="step"><b>Шаг 2. Проверяем:</b> <span class="frac"><span class="num">m+1</span><span class="den">n</span></span> = <span class="frac"><span class="num">4</span><span class="den">2</span></span> = 2 — <b>целое</b> ⟹ случай 2. Берём t = <sup>s</sup>√(a+bxⁿ), где s — знаменатель p = ½, то есть s = 2: <b>t = √(1+x²)</b>, t² = 1+x², x² = t²−1.</div>
+    <div class="step"><b>Шаг 3. Пересчёт:</b> из t² = 1+x² ⟹ 2t dt = 2x dx ⟹ x dx = t dt. Разбиваем x³ = x²·x: ∫x²·√(1+x²)·x dx = ∫(t²−1)·t·t dt = ∫(t⁴ − t²)dt.</div>
+    <div class="step"><b>Шаг 4.</b> = <span class="frac"><span class="num">t⁵</span><span class="den">5</span></span> − <span class="frac"><span class="num">t³</span><span class="den">3</span></span>.</div>
+    <div class="ans"><b>Ответ:</b> возвращаем t = √(1+x²): &nbsp; <span class="frac"><span class="num">(1+x²)<sup>5/2</sup></span><span class="den">5</span></span> − <span class="frac"><span class="num">(1+x²)<sup>3/2</sup></span><span class="den">3</span></span> + C.</div>
+    <div class="chk"><b>Проверка:</b> символьным дифференцированием совпало с x³√(1+x²) ✓.</div>
+  </div>
+  <div class="ex"><span class="tag">Случай 3 ((m+1)/n + p — целое): ∫ <span class="frac"><span class="num">dx</span><span class="den">x²√(1 + x²)</span></span></span>
+    <div class="step"><b>Шаг 1. Вид:</b> x<sup>−2</sup>(1 + x²)<sup>−1/2</sup> ⟹ m = −2, n = 2, p = −½.</div>
+    <div class="step"><b>Шаг 2. Проверяем:</b> <span class="frac"><span class="num">m+1</span><span class="den">n</span></span> = <span class="frac"><span class="num">−1</span><span class="den">2</span></span> — не целое (случай 2 не годится). Добавляем p: −½ + (−½) = −1 — <b>целое</b> ⟹ случай 3. Берём t = <sup>s</sup>√<span class="frac"><span class="num">a+bxⁿ</span><span class="den">xⁿ</span></span> = √<span class="frac"><span class="num">1+x²</span><span class="den">x²</span></span> = <span class="frac"><span class="num">√(1+x²)</span><span class="den">x</span></span>.</div>
+    <div class="step"><b>Шаг 3. Связь.</b> t² = <span class="frac"><span class="num">1+x²</span><span class="den">x²</span></span> = <span class="frac"><span class="num">1</span><span class="den">x²</span></span> + 1 ⟹ <span class="frac"><span class="num">1</span><span class="den">x²</span></span> = t² − 1. Дифференцируем: −<span class="frac"><span class="num">2</span><span class="den">x³</span></span>dx = 2t dt ⟹ <span class="frac"><span class="num">dx</span><span class="den">x³</span></span> = −t dt.</div>
+    <div class="step"><b>Шаг 4. Готовим интеграл.</b> <span class="frac"><span class="num">1</span><span class="den">x²√(1+x²)</span></span>dx = <span class="frac"><span class="num">1</span><span class="den">x²</span></span>·<span class="frac"><span class="num">1</span><span class="den">√(1+x²)</span></span>dx. Заметим <span class="frac"><span class="num">1</span><span class="den">√(1+x²)</span></span> = <span class="frac"><span class="num">1</span><span class="den">x·t</span></span> (т.к. √(1+x²) = x·t). Тогда вся дробь = <span class="frac"><span class="num">1</span><span class="den">x³ t</span></span>dx = <span class="frac"><span class="num">1</span><span class="den">t</span></span>·<span class="frac"><span class="num">dx</span><span class="den">x³</span></span> = <span class="frac"><span class="num">1</span><span class="den">t</span></span>·(−t dt) = −dt.</div>
+    <div class="step"><b>Шаг 5.</b> ∫(−dt) = −t.</div>
+    <div class="ans"><b>Ответ:</b> возвращаем t = <span class="frac"><span class="num">√(1+x²)</span><span class="den">x</span></span>: &nbsp; −<span class="frac"><span class="num">√(1 + x²)</span><span class="den">x</span></span> + C.</div>
+    <div class="chk"><b>Проверка:</b> символьным дифференцированием совпало с 1/(x²√(1+x²)) ✓.</div>
+  </div>
 </section>
 
 <section data-group="5 · Иррациональные интегралы" data-new="1" data-t="∫√(1−x²)dx двумя способами" data-desc="Классика: тригонометрическая замена x=sin t и интегрирование по частям. Геометрически интеграл — это площадь под дугой окружности.">

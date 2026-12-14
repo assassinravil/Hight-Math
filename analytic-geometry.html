@@ -48,6 +48,7 @@
   .warnbox{background:rgba(255,141,107,.10);border-left:3px solid var(--warn);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
   .warnbox .tag{display:inline-block;font-size:11px;font-weight:700;color:#1a1a1a;background:var(--warn);padding:2px 9px;border-radius:20px;margin-bottom:6px}
   .note{background:rgba(91,141,239,.10);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px;color:#cdd7ee}
+  .cond{background:rgba(122,165,255,.08);border-left:3px solid var(--blue2);border-radius:0 8px 8px 0;padding:8px 14px;margin:8px 0;font-size:14px;color:#cdd7ee}
   .leg{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0;font-size:13.5px;color:#cdd7ee}
   .formula{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;text-align:center;font-size:17px;overflow-x:auto;line-height:1.9}
   .grid{display:grid;gap:3px 16px;text-align:center;font-size:15px}
@@ -109,6 +110,27 @@
   <div class="warnbox"><span class="tag">Осторожно</span>
     <p>Не всякое F(x,y,z) = 0 задаёт поверхность: например x² + y² + z² = −1 не имеет решений (пустое множество), а x² + y² + z² = 0 — одна точка. Уравнение — поверхность только если ему отвечает именно поверхность.</p>
   </div>
+  <div class="ex"><span class="tag">Задача 1. Составить уравнение сферы с центром C(2, −3, 1) и радиусом R = 3</span>
+    <div class="cond"><b>Дано:</b> центр (2, −3, 1), R = 3. &nbsp; <b>Найти:</b> уравнение сферы.</div>
+    <div class="step"><b>Шаг 1.</b> Подставляем в шаблон (x−x₀)²+(y−y₀)²+(z−z₀)² = R²:</div>
+    <div class="formula" style="font-size:15px">(x − 2)² + (y + 3)² + (z − 1)² = 9</div>
+    <div class="step"><b>Шаг 2 (если нужен общий вид).</b> Раскрываем: x²−4x+4 + y²+6y+9 + z²−2z+1 = 9 ⟹ x²+y²+z² − 4x + 6y − 2z + 5 = 0.</div>
+    <div class="ans"><b>Ответ:</b> (x−2)² + (y+3)² + (z−1)² = 9, или x²+y²+z²−4x+6y−2z+5 = 0.</div>
+  </div>
+  <div class="ex"><span class="tag">Задача 2. Найти центр и радиус сферы x²+y²+z² − 4x + 6y − 2z + 5 = 0</span>
+    <div class="cond"><b>Дано:</b> общее уравнение. &nbsp; <b>Найти:</b> центр и R (приём — выделение полного квадрата по каждой переменной).</div>
+    <div class="step"><b>Шаг 1. Группируем</b> по переменным: (x²−4x) + (y²+6y) + (z²−2z) + 5 = 0.</div>
+    <div class="step"><b>Шаг 2. Полный квадрат</b> (правило «половины коэффициента»):<br>x²−4x = (x−2)² − 4; &nbsp; y²+6y = (y+3)² − 9; &nbsp; z²−2z = (z−1)² − 1.</div>
+    <div class="step"><b>Шаг 3. Подставляем:</b> (x−2)²−4 + (y+3)²−9 + (z−1)²−1 + 5 = 0 ⟹ (x−2)²+(y+3)²+(z−1)² = 4+9+1−5 = 9.</div>
+    <div class="ans"><b>Ответ:</b> центр C(2, −3, 1), радиус R = √9 = 3.</div>
+    <div class="chk"><b>Проверка:</b> это ровно та сфера из Задачи 1 — развернули туда и обратно ✓.</div>
+  </div>
+  <div class="ex"><span class="tag">Задача 3. Где лежит точка P(3, 0, 2) относительно этой сферы?</span>
+    <div class="cond"><b>Идея:</b> сравниваем расстояние от P до центра с радиусом R. Меньше R — внутри, равно — на сфере, больше — вне.</div>
+    <div class="step"><b>Шаг 1.</b> Расстояние² от P(3,0,2) до центра C(2,−3,1): (3−2)² + (0+3)² + (2−1)² = 1 + 9 + 1 = 11.</div>
+    <div class="step"><b>Шаг 2. Сравниваем:</b> R² = 9. Так как 11 &gt; 9, расстояние &gt; R.</div>
+    <div class="ans"><b>Ответ:</b> точка P лежит <b>вне</b> сферы (на расстоянии √11 ≈ 3,32 от центра, а R = 3).</div>
+  </div>
 </section>
 
 <section data-group="1 · Линии и поверхности" data-new="1" data-t="Линия: пересечение поверхностей и параметрика" data-desc="Линия L = S₁∩S₂ (система двух уравнений); параметрическое задание x=f(t), y=g(t), z=h(t); линия на плоскости f(x,y)=0.">
@@ -128,6 +150,14 @@
   <div class="ex"><span class="tag">Пример: окружность на плоскости</span>
     <p>Окружность радиуса R с центром в начале: <b>x² + y² = R²</b>. Параметрически та же окружность: x = R cos t, y = R sin t, t ∈ [0, 2π].</p>
   </div>
+  <div class="ex"><span class="tag">Задача. Составить уравнение окружности с центром C(1, −2), проходящей через A(4, 2)</span>
+    <div class="cond"><b>Дано:</b> центр (1, −2) и точка A(4, 2) на окружности. &nbsp; <b>Найти:</b> уравнение.</div>
+    <div class="step"><b>Шаг 1. Радиус</b> = расстояние от центра до A: R = √((4−1)² + (2−(−2))²) = √(3² + 4²) = √25 = 5.</div>
+    <div class="step"><b>Шаг 2. Подставляем</b> в (x−x₀)²+(y−y₀)² = R²:</div>
+    <div class="ans"><b>Ответ:</b> (x − 1)² + (y + 2)² = 25. &nbsp; Параметрически: x = 1 + 5cos t, y = −2 + 5sin t.</div>
+    <div class="chk"><b>Проверка:</b> точка A(4,2): (4−1)²+(2+2)² = 9+16 = 25 ✓.</div>
+  </div>
+  <div class="note"><b>Линия пересечения на практике.</b> Сфера ∩ плоскость даёт <b>окружность</b>, цилиндр ∩ плоскость — эллипс и т.д. Поэтому линию в пространстве и записывают системой из двух уравнений поверхностей.</div>
   <div class="df"><span class="tag">Степень алгебраической линии/поверхности</span>
     <p>Алгебраическая линия/поверхность задаётся многочленом: A₁x<sup>k₁</sup>y<sup>l₁</sup>z<sup>m₁</sup> + … = 0. Её <b>степень</b> — наибольшая из сумм показателей (k+l+m) среди слагаемых. Прямая и плоскость — первой степени; окружность, сфера, эллипс — второй.</p>
   </div>
@@ -150,6 +180,14 @@
   </div>
   <div class="ex"><span class="tag">Пример</span>
     <p>Прямая через M₀(1, 2) с направляющим q = {3, −1}: каноническое <span class="frac"><span class="num">x − 1</span><span class="den">3</span></span> = <span class="frac"><span class="num">y − 2</span><span class="den">−1</span></span>; параметрическое x = 1 + 3t, y = 2 − t.</p>
+  </div>
+  <div class="ex"><span class="tag">Задача. Прямая через две точки M₁(1, 2) и M₂(3, 6)</span>
+    <div class="cond"><b>Идея:</b> направляющий вектор — это сам вектор M₁M₂ (конец минус начало).</div>
+    <div class="step"><b>Шаг 1. Направляющий</b> q = M₁M₂ = {3−1; 6−2} = {2; 4}. Можно сократить на 2: q = {1; 2}.</div>
+    <div class="step"><b>Шаг 2. Каноническое</b> (через M₁ и q = {1,2}): <span class="frac"><span class="num">x − 1</span><span class="den">1</span></span> = <span class="frac"><span class="num">y − 2</span><span class="den">2</span></span>.</div>
+    <div class="step"><b>Шаг 3. С угловым коэффициентом:</b> из равенства 2(x−1) = y−2 ⟹ y = 2x. Наклон k = 2.</div>
+    <div class="ans"><b>Ответ:</b> (x−1)/1 = (y−2)/2, или y = 2x.</div>
+    <div class="chk"><b>Проверка:</b> M₂(3,6): y = 2·3 = 6 ✓.</div>
   </div>
 </section>
 
@@ -225,6 +263,12 @@
     <svg viewBox="0 0 340 230" width="100%" style="max-width:400px" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="230" fill="#0b1020"/><line x1="18" y1="185" x2="332" y2="185" stroke="#46567f" stroke-width="1.5"/><line x1="55" y1="222" x2="55" y2="12" stroke="#46567f" stroke-width="1.5"/><text x="326" y="200" fill="#9aa6c4" font-size="11">x</text><text x="41" y="20" fill="#9aa6c4" font-size="11">y</text><line x1="205" y1="185" x2="55" y2="65" stroke="#46567f" stroke-width="2.2"/><circle cx="205" cy="185" r="4" fill="#ffc24b"/><circle cx="55" cy="65" r="4" fill="#39d98a"/><line x1="55" y1="185" x2="205" y2="185" stroke="#ffc24b" stroke-width="3" opacity="0.5"/><line x1="55" y1="185" x2="55" y2="65" stroke="#39d98a" stroke-width="3" opacity="0.5"/><text x="199" y="203" fill="#ffc24b" font-size="12">a=5</text><text x="21" y="69" fill="#39d98a" font-size="12">b=4</text><text x="133.0" y="107.0" fill="#9aa6c4" font-size="12">ℓ</text><text x="24" y="224" fill="#cdd7ee" font-size="11.5">x/a + y/b = 1  (a,b — отрезки на осях)</text></svg>
     <div class="cap">a и b — точки, где прямая пересекает оси. Подставь (a, 0): a/a + 0 = 1 ✓; (0, b): 0 + b/b = 1 ✓.</div>
   </div>
+  <div class="ex"><span class="tag">Задача. Привести 2x + 3y − 6 = 0 к уравнению в отрезках и найти a, b</span>
+    <div class="step"><b>Шаг 1. Переносим свободный член:</b> 2x + 3y = 6.</div>
+    <div class="step"><b>Шаг 2. Делим всё на 6</b> (чтобы справа была 1): <span class="frac"><span class="num">2x</span><span class="den">6</span></span> + <span class="frac"><span class="num">3y</span><span class="den">6</span></span> = 1 ⟹ <span class="frac"><span class="num">x</span><span class="den">3</span></span> + <span class="frac"><span class="num">y</span><span class="den">2</span></span> = 1.</div>
+    <div class="ans"><b>Ответ:</b> a = 3 (пересечение с Ox в точке (3,0)), b = 2 (с Oy в (0,2)).</div>
+    <div class="chk"><b>Проверка:</b> (3,0): 2·3+3·0−6 = 0 ✓; &nbsp; (0,2): 2·0+3·2−6 = 0 ✓.</div>
+  </div>
 </section>
 
 <section data-group="3 · Расстояние и угол" data-new="1" data-t="Расстояние от точки до прямой" data-desc="d = |Ax₀+By₀+C|/√(A²+B²) — длина перпендикуляра из точки M₀ на прямую. Вывод через проекцию на нормаль и разбор.">
@@ -242,6 +286,13 @@
     <div class="step"><b>Шаг 1.</b> A = 1, B = 1, C = −1. Числитель: |1·5 + 1·4 − 1| = |8| = 8.</div>
     <div class="step"><b>Шаг 2.</b> Знаменатель: √(1² + 1²) = √2.</div>
     <div class="ans"><b>Ответ:</b> d = <span class="frac"><span class="num">8</span><span class="den">√2</span></span> = 4√2 ≈ 5,66.</div>
+  </div>
+  <div class="ex"><span class="tag">Задача. Расстояние между параллельными 3x+4y−5=0 и 3x+4y+5=0</span>
+    <div class="cond"><b>Идея:</b> у параллельных прямых A, B одинаковы — берём любую точку одной прямой и считаем расстояние до другой.</div>
+    <div class="step"><b>Шаг 1. Точка на первой прямой.</b> При x = 0: 4y − 5 = 0 ⟹ y = 5/4. Точка M₀(0; 5/4).</div>
+    <div class="step"><b>Шаг 2. Расстояние от M₀ до второй</b> 3x+4y+5=0: d = <span class="frac"><span class="num">|3·0 + 4·(5/4) + 5|</span><span class="den">√(3²+4²)</span></span> = <span class="frac"><span class="num">|5 + 5|</span><span class="den">5</span></span> = <span class="frac"><span class="num">10</span><span class="den">5</span></span>.</div>
+    <div class="ans"><b>Ответ:</b> d = 2.</div>
+    <div class="note">Быстрый приём для параллельных Ax+By+C₁=0 и Ax+By+C₂=0: d = |C₁ − C₂| / √(A²+B²) = |−5−5|/5 = 2.</div>
   </div>
 </section>
 
@@ -266,8 +317,15 @@
     <svg viewBox="0 0 360 180" width="100%" style="max-width:400px" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="180" fill="#0b1020"/><line x1="20" y1="120" x2="150" y2="40" stroke="#ffc24b" stroke-width="2.3"/><line x1="40" y1="140" x2="170" y2="60" stroke="#5b8def" stroke-width="2.3"/><text x="60" y="30" fill="#cdd7ee" font-size="12">∥ : k₁ = k₂</text><line x1="210" y1="140" x2="330" y2="60" stroke="#ffc24b" stroke-width="2.3"/><line x1="250" y1="40" x2="300" y2="150" stroke="#5b8def" stroke-width="2.3"/><rect x="262" y="92" width="11" height="11" fill="none" stroke="#9aa6c4" stroke-width="1" transform="rotate(35 267 97)"/><text x="238" y="30" fill="#cdd7ee" font-size="12">⊥ : k₁·k₂ = −1</text></svg>
     <div class="cap">Слева — параллельные (один наклон, k₁ = k₂). Справа — перпендикулярные (прямой угол, k₁·k₂ = −1).</div>
   </div>
-  <div class="ex"><span class="tag">Пример</span>
+  <div class="ex"><span class="tag">Пример (перпендикулярность)</span>
     <p>ℓ₁: y = 2x + 1 (k₁ = 2), ℓ₂: y = −½x + 3 (k₂ = −½). Произведение k₁·k₂ = 2·(−½) = −1 ⟹ прямые <b>перпендикулярны</b> ✓.</p>
+  </div>
+  <div class="ex"><span class="tag">Задача. Найти угол между прямыми y = 2x + 1 и y = x − 3</span>
+    <div class="cond"><b>Дано:</b> k₁ = 2, k₂ = 1. &nbsp; <b>Найти:</b> угол φ.</div>
+    <div class="step"><b>Шаг 1. Подставляем</b> в формулу: tg φ = <span class="frac"><span class="num">k₂ − k₁</span><span class="den">1 + k₁k₂</span></span> = <span class="frac"><span class="num">1 − 2</span><span class="den">1 + 2·1</span></span> = <span class="frac"><span class="num">−1</span><span class="den">3</span></span>.</div>
+    <div class="step"><b>Шаг 2. Берём острый угол</b> (знак минус означает, что считали в одну сторону; для величины угла берём модуль): tg φ = <span class="frac"><span class="num">1</span><span class="den">3</span></span>.</div>
+    <div class="ans"><b>Ответ:</b> φ = arctg <span class="frac"><span class="num">1</span><span class="den">3</span></span> ≈ 18,4°.</div>
+    <div class="chk"><b>Проверка знака:</b> наклоны 2 и 1 близки, значит угол маленький — 18° согласуется ✓.</div>
   </div>
 </section>
 
